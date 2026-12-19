@@ -424,3 +424,18 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Godot 4 cache & local editor files
+.godot/
+*.translation
+
+# C# / .NET build output
+bin/
+obj/
+
+# Visual Studio local cache & user files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
