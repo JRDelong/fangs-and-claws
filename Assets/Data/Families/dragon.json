@@ -1,0 +1,23 @@
+{
+  "familyId": "dragon",
+  "displayName": "Dragon",
+  "creationPointBudget": 3,
+  "baseStats": {
+    "MaxHp": 120,
+    "Attack": 18,
+    "Armor": 8,
+    "Speed": 12
+  },
+  "allowedTags": [ "dragon", "reptile", "fire", "flight", "mutation" ],
+  "phases": [
+    {
+      "PhaseIndex": 0,
+      "PhaseName": "Hatchling",
+      "StatMultiplier": 1.0,
+      "RequiredEpSpent": 25,
+      "RequiredKills": 15,
+      "MaxTraitsInPhase": 5,
+      "RequiredTraitIds": [ "hardened_scales" ]
+    }
+  ]
+}

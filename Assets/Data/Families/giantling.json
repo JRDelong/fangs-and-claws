@@ -1,0 +1,54 @@
+{
+  "familyId": "giantling",
+  "displayName": "Giantling",
+  "creatureType": "Giant",
+  "startingTraitCount": 3,
+  "startingFlawCount": 1,
+  "startingSkillCount": 5,
+  "maxStartingSkillRank": 2,
+  "chassis": "Heavy",
+  "size": "Medium",
+  "groundSpeedFt": 30,
+  "alternateSpeedsFt": {},
+  "attributeShifts": {
+    "mig": 1,
+    "agi": 0,
+    "vit": 1,
+    "ins": 0,
+    "ess": 0,
+    "dom": 0
+  },
+  "senses": [ "Normal Vision" ],
+  "startingSkills": {
+    "Athletics": 1,
+    "Endure": 1
+  },
+  "naturalAttack": {
+    "name": "Crushing Fists",
+    "damageCategory": "Standard",
+    "targetDefense": "Guard",
+    "surgeEffect": ""
+  },
+  "speciesFeatures": [ "Powerful Build", "Heavy Blows" ],
+  "seedModule": {
+    "name": "Training Pit",
+    "bonuses": {
+      "Brood": 1,
+      "Shelter": 1
+    },
+    "notes": ""
+  },
+  "defaultEvolutionPath": [
+    "Giantling",
+    "Hill Giant",
+    "Stone Giant",
+    "Elder Giant",
+    "Titan"
+  ],
+  "variantEvolutions": [
+    "Frost Giant",
+    "Fire Giant",
+    "Storm Giant",
+    "World Titan"
+  ]
+}

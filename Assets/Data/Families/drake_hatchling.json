@@ -1,0 +1,46 @@
+{
+  "familyId": "drake_hatchling",
+  "displayName": "Drake Hatchling",
+  "creatureType": "Dragon",
+  "startingTraitCount": 3,
+  "startingFlawCount": 1,
+  "startingSkillCount": 5,
+  "maxStartingSkillRank": 2,
+  "chassis": "Heavy",
+  "size": "Small",
+  "groundSpeedFt": 30,
+  "alternateSpeedsFt": {},
+  "attributeShifts": {
+    "mig": 1,
+    "agi": 0,
+    "vit": 1,
+    "ins": 0,
+    "ess": 0,
+    "dom": 0
+  },
+  "senses": [ "Darkvision 60 ft", "Scent" ],
+  "startingSkills": {
+    "Intimidation": 1,
+    "Endure": 1
+  },
+  "naturalAttack": {
+    "name": "Draconic Bite",
+    "damageCategory": "Standard",
+    "targetDefense": "Guard",
+    "surgeEffect": ""
+  },
+  "speciesFeatures": [ "Draconic Blood", "Predatory Presence" ],
+  "seedModule": {
+    "name": "Hoard Nook",
+    "bonuses": { "Hoard": 2 },
+    "notes": ""
+  },
+  "defaultEvolutionPath": [
+    "Drake Hatchling",
+    "Young Drake",
+    "Lesser Dragon",
+    "Ancient Drake",
+    "Dragon Tyrant"
+  ],
+  "variantEvolutions": [ "Storm Dragon", "Bone Dragon", "Void Dragon" ]
+}

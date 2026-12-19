@@ -1,0 +1,137 @@
+[
+  {
+    "flawId": "slow",
+    "displayName": "Slow",
+    "category": "Physical",
+    "effectSummary": "Movement -10 ft.",
+    "hungerMultiplier": 1,
+    "coreCrisisWoundOffset": 0,
+    "modifiers": { "movementFtDelta": -10 }
+  },
+  {
+    "flawId": "fragile",
+    "displayName": "Fragile",
+    "category": "Physical",
+    "effectSummary": "Maximum Health -10.",
+    "hungerMultiplier": 1,
+    "coreCrisisWoundOffset": 0,
+    "modifiers": { "maxHealthDelta": -10 }
+  },
+  {
+    "flawId": "brittle_body",
+    "displayName": "Brittle Body",
+    "category": "Physical",
+    "effectSummary": "Wound Threshold -2.",
+    "hungerMultiplier": 1,
+    "coreCrisisWoundOffset": 0,
+    "modifiers": { "woundThresholdDelta": -2 }
+  },
+  {
+    "flawId": "fragile_core",
+    "displayName": "Fragile Core",
+    "category": "Core",
+    "effectSummary": "Core Crisis occurs 1 Wound earlier.",
+    "hungerMultiplier": 1,
+    "coreCrisisWoundOffset": 1,
+    "modifiers": {}
+  },
+  {
+    "flawId": "unstable_core",
+    "displayName": "Unstable Core",
+    "category": "Core",
+    "effectSummary": "When suffering a Wound, roll a TN 12 Ward Test; failure causes Exposed.",
+    "hungerMultiplier": 1,
+    "coreCrisisWoundOffset": 0,
+    "modifiers": {}
+  },
+  {
+    "flawId": "essence_leak",
+    "displayName": "Essence Leak",
+    "category": "Core",
+    "effectSummary": "Maximum Essence -3.",
+    "hungerMultiplier": 1,
+    "coreCrisisWoundOffset": 0,
+    "modifiers": { "maxEssenceDelta": -3 }
+  },
+  {
+    "flawId": "voracious_hunger",
+    "displayName": "Voracious Hunger",
+    "category": "Survival",
+    "effectSummary": "Double Hunger requirements.",
+    "hungerMultiplier": 2,
+    "coreCrisisWoundOffset": 0,
+    "modifiers": {}
+  },
+  {
+    "flawId": "weak_immune_system",
+    "displayName": "Weak Immune System",
+    "category": "Survival",
+    "effectSummary": "Fortitude -2 against disease and toxins.",
+    "hungerMultiplier": 1,
+    "coreCrisisWoundOffset": 0,
+    "modifiers": {}
+  },
+  {
+    "flawId": "poor_vision",
+    "displayName": "Poor Vision",
+    "category": "Survival",
+    "effectSummary": "Sense Tests relying on sight suffer Bane.",
+    "hungerMultiplier": 1,
+    "coreCrisisWoundOffset": 0,
+    "modifiers": {}
+  },
+  {
+    "flawId": "territorial",
+    "displayName": "Territorial",
+    "category": "Social",
+    "effectSummary": "Bane on social tests outside your territory.",
+    "hungerMultiplier": 1,
+    "coreCrisisWoundOffset": 0,
+    "modifiers": {}
+  },
+  {
+    "flawId": "monstrous_reputation",
+    "displayName": "Monstrous Reputation",
+    "category": "Social",
+    "effectSummary": "Humans automatically react negatively.",
+    "hungerMultiplier": 1,
+    "coreCrisisWoundOffset": 0,
+    "modifiers": {}
+  },
+  {
+    "flawId": "solitary",
+    "displayName": "Solitary",
+    "category": "Social",
+    "effectSummary": "Cannot gain Teamwork bonuses.",
+    "hungerMultiplier": 1,
+    "coreCrisisWoundOffset": 0,
+    "modifiers": {}
+  },
+  {
+    "flawId": "unstable_mutation",
+    "displayName": "Unstable Mutation",
+    "category": "Mutation",
+    "effectSummary": "Once per session the GM may introduce a mutation complication.",
+    "hungerMultiplier": 1,
+    "coreCrisisWoundOffset": 0,
+    "modifiers": {}
+  },
+  {
+    "flawId": "mutation_hunger",
+    "displayName": "Mutation Hunger",
+    "category": "Mutation",
+    "effectSummary": "You must consume rare materials to evolve.",
+    "hungerMultiplier": 1,
+    "coreCrisisWoundOffset": 0,
+    "modifiers": {}
+  },
+  {
+    "flawId": "corrupted_form",
+    "displayName": "Corrupted Form",
+    "category": "Mutation",
+    "effectSummary": "Ward -2 against portal effects.",
+    "hungerMultiplier": 1,
+    "coreCrisisWoundOffset": 0,
+    "modifiers": {}
+  }
+]

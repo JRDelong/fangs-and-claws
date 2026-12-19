@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://5gi5nar6s1w7"]
+
+[ext_resource type="Script" uid="uid://4vm4n31h3q51" path="res://Assets/Scripts/App/PortalMissionController.cs" id="1_7mycd"]
+[ext_resource type="Script" uid="uid://bhy2t4rv8m5l5" path="res://Assets/Scripts/App/MonsterSpriteAssembler.cs" id="2_272bh"]
+[ext_resource type="Script" uid="uid://dad3x10twceiq" path="res://Assets/Scripts/App/LairController.cs" id="3_5vw27"]
+[ext_resource type="Script" uid="uid://db52fvbpx1ymy" path="res://Assets/Scripts/App/CreationController.cs" id="4_kek77"]
+[ext_resource type="Script" uid="uid://cgllvk3v7jcy1" path="res://Assets/Scripts/App/EvolutionTreeController.cs" id="5_4c57u"]
+[ext_resource type="Script" uid="uid://cwnxd2p8brj56" path="res://Assets/Scripts/App/GameHudBinder.cs" id="6_efxa6"]
+[ext_resource type="PackedScene" uid="uid://cu1jsslsar1f4" path="res://CharacterCreationScreen.tscn" id="7_272bh"]
+
+[node name="Main" type="Node" unique_id=1678145401]
+script = ExtResource("1_7mycd")
+
+[node name="MonsterRig" type="Node2D" parent="." unique_id=1657416585]
+script = ExtResource("2_272bh")
+
+[node name="LairController" type="Node" parent="." unique_id=1921219953]
+script = ExtResource("3_5vw27")
+
+[node name="CreationController" type="Node" parent="." unique_id=562454113]
+script = ExtResource("4_kek77")
+LairControllerPath = NodePath("../LairController")
+MonsterRigPath = NodePath("../MonsterRig")
+
+[node name="EvolutionTreeController" type="Node" parent="." unique_id=26650207]
+script = ExtResource("5_4c57u")
+LairControllerPath = NodePath("../LairController")
+MonsterRigPath = NodePath("../MonsterRig")
+
+[node name="PortalMissionController" type="Node" parent="." unique_id=1909330949]
+script = ExtResource("1_7mycd")
+LairControllerPath = NodePath("../LairController")
+
+[node name="HudLayer" type="CanvasLayer" parent="." unique_id=2112325016]
+
+[node name="GameHud" type="Control" parent="HudLayer" unique_id=1824746122]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 25.0
+offset_top = 30.0
+offset_right = 65.0
+offset_bottom = 70.0
+script = ExtResource("6_efxa6")
+
+[node name="TestControls" type="VBoxContainer" parent="HudLayer/GameHud" unique_id=1430590761]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CreateRatPupButton" type="Button" parent="HudLayer/GameHud/TestControls" unique_id=1335113109]
+layout_mode = 2
+text = "Create Rat Pup"
+
+[node name="RunAlleyButton" type="Button" parent="HudLayer/GameHud/TestControls" unique_id=1564566419]
+layout_mode = 2
+text = "Run Alley Mission"
+
+[node name="BuyClawsButton" type="Button" parent="HudLayer/GameHud/TestControls" unique_id=2076991554]
+layout_mode = 2
+text = "Buy Claws (3 EP)"
+
+[node name="StatusLabel" type="Label" parent="HudLayer/GameHud" unique_id=461086097]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Control" parent="HudLayer" unique_id=453686911 instance=ExtResource("7_272bh")]
+
+[connection signal="pressed" from="HudLayer/GameHud/TestControls/CreateRatPupButton" to="HudLayer/GameHud" method="OnQuickCreateRatPupPressed"]
+[connection signal="pressed" from="HudLayer/GameHud/TestControls/RunAlleyButton" to="HudLayer/GameHud" method="OnRunAlleyMissionPressed"]
+[connection signal="pressed" from="HudLayer/GameHud/TestControls/BuyClawsButton" to="HudLayer/GameHud" method="OnBuyClawsTraitPressed"]

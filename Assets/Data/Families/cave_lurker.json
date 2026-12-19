@@ -1,0 +1,58 @@
+{
+  "familyId": "cave_lurker",
+  "displayName": "Cave Lurker",
+  "creatureType": "Monstrosity",
+  "startingTraitCount": 3,
+  "startingFlawCount": 1,
+  "startingSkillCount": 5,
+  "maxStartingSkillRank": 2,
+  "chassis": "Standard",
+  "size": "Small",
+  "groundSpeedFt": 30,
+  "alternateSpeedsFt": { "Climb": 20 },
+  "attributeShifts": {
+    "mig": 0,
+    "agi": 1,
+    "vit": 1,
+    "ins": 0,
+    "ess": 0,
+    "dom": 0
+  },
+  "senses": [ "Darkvision 60 ft", "Tremorsense 30 ft" ],
+  "startingSkills": {
+    "Prowl": 1,
+    "Sense": 1
+  },
+  "naturalAttack": {
+    "name": "Hooked Talons",
+    "damageCategory": "Standard",
+    "targetDefense": "Guard",
+    "surgeEffect": "Target suffers Exposed."
+  },
+  "speciesFeatures": [ "Wall Clinger", "Ambush Instinct" ],
+  "seedModule": {
+    "name": "Fissure Den",
+    "bonuses": {
+      "Shelter": 1,
+      "Ward": 1
+    },
+    "notes": ""
+  },
+  "defaultEvolutionPath": [
+    "Cave Lurker",
+    "Tunnel Stalker",
+    "Chasm Hunter",
+    "Abyssal Crawler",
+    "Deep Tyrant"
+  ],
+  "variantEvolutions": [
+    "Subway Phantom",
+    "Rift Weaver",
+    "Carapace Juggernaut"
+  ],
+  "mundaneCover": {
+    "baseCoverTier": 2,
+    "coverLabel": "Shadowed bundle or crouched stray animal",
+    "coveredSkills": [ "Prowl", "Scouting" ]
+  }
+}

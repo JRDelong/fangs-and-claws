@@ -1,0 +1,55 @@
+{
+  "familyId": "goblin",
+  "displayName": "Goblin",
+  "creatureType": "Humanoid",
+  "startingTraitCount": 3,
+  "startingFlawCount": 1,
+  "startingSkillCount": 5,
+  "maxStartingSkillRank": 2,
+  "chassis": "Light",
+  "size": "Small",
+  "groundSpeedFt": 30,
+  "alternateSpeedsFt": {},
+  "attributeShifts": {
+    "mig": 0,
+    "agi": 1,
+    "vit": 0,
+    "ins": 1,
+    "ess": 0,
+    "dom": 0
+  },
+  "senses": [ "Darkvision 60 ft" ],
+  "startingSkills": {
+    "Craft": 1,
+    "Guile": 1
+  },
+  "naturalAttack": {
+    "name": "Dagger Claws",
+    "damageCategory": "Light",
+    "targetDefense": "Guard",
+    "surgeEffect": ""
+  },
+  "speciesFeatures": [ "Tool User", "Cunning" ],
+  "seedModule": {
+    "name": "Workshop",
+    "bonuses": {
+      "Hoard": 1,
+      "Shelter": 1
+    },
+    "notes": ""
+  },
+  "defaultEvolutionPath": [
+    "Goblin",
+    "Hobgoblin",
+    "Goblin Captain",
+    "Goblin Warlord",
+    "Goblin King"
+  ],
+  "variantEvolutions": [
+    "Goblin Shaman",
+    "Goblin Beastmaster",
+    "Goblin Lich",
+    "Goblin Dragonrider",
+    "Goblin Hive Tyrant"
+  ]
+}

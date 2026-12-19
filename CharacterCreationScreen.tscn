@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://cu1jsslsar1f4"]
+
+[ext_resource type="Script" uid="uid://bl7avn1tuk0fn" path="res://Assets/Scripts/App/CharacterCreationScreen.cs" id="1_cjq6t"]
+
+[node name="CharacterCreationScreen" type="Control" unique_id=453686911]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cjq6t")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=9268577]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Margin" unique_id=941419114]
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Margin/Scroll" unique_id=321356831]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Margin/Scroll/Content" unique_id=706872933]
+layout_mode = 2
+text = "Create Your Monster"
+
+[node name="NameEdit" type="LineEdit" parent="Margin/Scroll/Content" unique_id=1505449078]
+layout_mode = 2
+text = "Monster name"
+
+[node name="SpeciesOption" type="OptionButton" parent="Margin/Scroll/Content" unique_id=805419557]
+layout_mode = 2
+
+[node name="SpeciesSummaryLabel" type="Label" parent="Margin/Scroll/Content" unique_id=1815959719]
+layout_mode = 2
+
+[node name="PredatorArrayLabel" type="Label" parent="Margin/Scroll/Content" unique_id=533503954]
+layout_mode = 2
+text = "Step 2: Predator Array (4, 3, 3, 2, 2, 1)"
+
+[node name="ArrayPresetOption" type="OptionButton" parent="Margin/Scroll/Content" unique_id=1302916002]
+layout_mode = 2
+
+[node name="OriginOption" type="OptionButton" parent="Margin/Scroll/Content" unique_id=685520618]
+layout_mode = 2
+
+[node name="OriginBonusOption" type="OptionButton" parent="Margin/Scroll/Content" unique_id=1409316918]
+visible = false
+layout_mode = 2
+
+[node name="TraitsHeader" type="Label" parent="Margin/Scroll/Content" unique_id=1839673917]
+layout_mode = 2
+text = "Step 5: Choose 3 Traits (0/3)"
+
+[node name="TraitsList" type="VBoxContainer" parent="Margin/Scroll/Content" unique_id=767833414]
+layout_mode = 2
+
+[node name="FlawOption" type="OptionButton" parent="Margin/Scroll/Content" unique_id=1330995611]
+layout_mode = 2
+
+[node name="SkillHeader" type="Label" parent="Margin/Scroll/Content" unique_id=394227971]
+layout_mode = 2
+text = "Step 7: Choose 5 Trained Skills (0/5)"
+
+[node name="SkillsList" type="GridContainer" parent="Margin/Scroll/Content" unique_id=1996026811]
+layout_mode = 2
+
+[node name="CoreEdit" type="LineEdit" parent="Margin/Scroll/Content" unique_id=78766809]
+layout_mode = 2
+text = "Step 9: Core appearance (e.g., Jagged green crystal)"
+
+[node name="LairEdit" type="LineEdit" parent="Margin/Scroll/Content" unique_id=1010959292]
+layout_mode = 2
+text = "Step 10: Lair description (e.g., Pipe nest under an alley)"
+
+[node name="ErrorLabel" type="Label" parent="Margin/Scroll/Content" unique_id=1286034055]
+layout_mode = 2
+
+[node name="CreateButton" type="Button" parent="Margin/Scroll/Content" unique_id=1933172331]
+layout_mode = 2
+text = "Finalize Monster"

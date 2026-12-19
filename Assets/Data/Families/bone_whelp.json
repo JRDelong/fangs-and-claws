@@ -1,0 +1,54 @@
+{
+  "familyId": "bone_whelp",
+  "displayName": "Bone Whelp",
+  "creatureType": "Undead",
+  "startingTraitCount": 3,
+  "startingFlawCount": 1,
+  "startingSkillCount": 5,
+  "maxStartingSkillRank": 2,
+  "chassis": "Standard",
+  "size": "Small",
+  "groundSpeedFt": 30,
+  "alternateSpeedsFt": {},
+  "attributeShifts": {
+    "mig": 0,
+    "agi": 0,
+    "vit": 1,
+    "ins": 0,
+    "ess": 0,
+    "dom": 1
+  },
+  "senses": [ "Darkvision 60 ft", "Death Sense 30 ft" ],
+  "startingSkills": {
+    "Endure": 1,
+    "Intimidation": 1
+  },
+  "naturalAttack": {
+    "name": "Bone Claws",
+    "damageCategory": "Light",
+    "targetDefense": "Guard",
+    "surgeEffect": ""
+  },
+  "speciesFeatures": [ "Undead Body", "Reassemble" ],
+  "seedModule": {
+    "name": "Bone Crypt",
+    "bonuses": {
+      "Ward": 1,
+      "Hoard": 1
+    },
+    "notes": ""
+  },
+  "defaultEvolutionPath": [
+    "Bone Whelp",
+    "Skeleton Warrior",
+    "Grave Knight",
+    "Death Champion",
+    "Lich King"
+  ],
+  "variantEvolutions": [
+    "Bone Beast",
+    "Death Mage",
+    "Crypt Tyrant",
+    "Bone Colossus"
+  ]
+}

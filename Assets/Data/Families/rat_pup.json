@@ -1,0 +1,49 @@
+{
+  "familyId": "rat_pup",
+  "displayName": "Rat Pup",
+  "creatureType": "Beast",
+  "startingTraitCount": 3,
+  "startingFlawCount": 1,
+  "startingSkillCount": 5,
+  "maxStartingSkillRank": 2,
+  "chassis": "Light",
+  "size": "Tiny",
+  "groundSpeedFt": 35,
+  "alternateSpeedsFt": {},
+  "attributeShifts": {
+    "mig": 0,
+    "agi": 1,
+    "vit": 0,
+    "ins": 1,
+    "ess": 0,
+    "dom": 0
+  },
+  "senses": [ "Darkvision 30 ft", "Scent" ],
+  "startingSkills": {
+    "Hunt": 1,
+    "Prowl": 1
+  },
+  "naturalAttack": {
+    "name": "Bite",
+    "damageCategory": "Light",
+    "targetDefense": "Guard",
+    "surgeEffect": ""
+  },
+  "speciesFeatures": [ "Scavenger", "Small Target" ],
+  "seedModule": {
+    "name": "Nest Chamber",
+    "bonuses": {
+      "Shelter": 1,
+      "Brood": 1
+    },
+    "notes": ""
+  },
+  "defaultEvolutionPath": [
+    "Rat Pup",
+    "Giant Rat",
+    "Dire Rat",
+    "Plague Rat",
+    "Vermin King"
+  ],
+  "variantEvolutions": [ "Burrow Tyrant", "Corpse Rat", "Sewer Sovereign" ]
+}

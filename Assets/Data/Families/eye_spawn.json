@@ -1,0 +1,54 @@
+{
+  "familyId": "eye_spawn",
+  "displayName": "Eye Spawn",
+  "creatureType": "Aberration",
+  "startingTraitCount": 3,
+  "startingFlawCount": 1,
+  "startingSkillCount": 5,
+  "maxStartingSkillRank": 2,
+  "chassis": "Fragile",
+  "size": "Tiny",
+  "groundSpeedFt": 20,
+  "alternateSpeedsFt": { "Hover": 30 },
+  "attributeShifts": {
+    "mig": 0,
+    "agi": 0,
+    "vit": 0,
+    "ins": 1,
+    "ess": 1,
+    "dom": 0
+  },
+  "senses": [ "Darkvision 60 ft", "Aberrant Sight 60 ft" ],
+  "startingSkills": {
+    "Arcana": 1,
+    "Sense": 1
+  },
+  "naturalAttack": {
+    "name": "Psychic Glare",
+    "damageCategory": "Light",
+    "targetDefense": "Resolve",
+    "surgeEffect": ""
+  },
+  "speciesFeatures": [ "Hover", "Alien Perception" ],
+  "seedModule": {
+    "name": "Observation Chamber",
+    "bonuses": {
+      "Ward": 1,
+      "Shelter": 1
+    },
+    "notes": ""
+  },
+  "defaultEvolutionPath": [
+    "Eye Spawn",
+    "Watcher Eye",
+    "Many-Eye Horror",
+    "Lesser Beholderkin",
+    "Eye Tyrant"
+  ],
+  "variantEvolutions": [
+    "Void Eye",
+    "Dream Eye",
+    "Oracle Eye",
+    "Death Eye"
+  ]
+}
