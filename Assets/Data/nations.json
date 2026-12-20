@@ -1,0 +1,39 @@
+[
+  {
+    "nationId": "usa",
+    "displayName": "United States",
+    "domesticHunterId": "aegis_one",
+    "loanPartners": []
+  },
+  {
+    "nationId": "china",
+    "displayName": "China",
+    "domesticHunterId": "jade_sovereign",
+    "loanPartners": []
+  },
+  {
+    "nationId": "france",
+    "displayName": "France",
+    "domesticHunterId": "iron_saint",
+    "loanPartners": []
+  },
+  {
+    "nationId": "japan",
+    "displayName": "Japan",
+    "domesticHunterId": "kurogane",
+    "loanPartners": []
+  },
+  {
+    "nationId": "brazil",
+    "displayName": "Brazil",
+    "domesticHunterId": "solstice",
+    "loanPartners": []
+  },
+  {
+    "nationId": "india",
+    "displayName": "India",
+    "domesticHunterId": "ashoka",
+    "loanPartners": [],
+    "minTrustForLoan": 100
+  }
+]

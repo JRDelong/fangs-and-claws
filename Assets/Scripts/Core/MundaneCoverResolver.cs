@@ -53,7 +53,8 @@ namespace PortalMonster.Core
             MonsterFamilyDef family,
             SizeCategory currentSize,
             bool inPopulatedHumanZone,
-            bool coverBrokenThisScene)
+            bool coverBrokenThisScene,
+            int threatCoverPenalty = 0)
         {
             if (coverBrokenThisScene || !inPopulatedHumanZone)
             {
@@ -76,6 +77,7 @@ namespace PortalMonster.Core
             // Obvious unnatural mutations erode mundane cover
             int overtTraits = monster.TraitIds.Count(OvertTraitIds.Contains);
             tier -= overtTraits;
+            tier -= Math.Max(0, threatCoverPenalty);
 
             if (string.Equals(monster.FlawId, "monstrous_reputation", StringComparison.OrdinalIgnoreCase))
                 tier = 0;

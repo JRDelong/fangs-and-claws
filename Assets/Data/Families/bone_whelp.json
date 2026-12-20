@@ -3,6 +3,7 @@
   "displayName": "Bone Whelp",
   "speciesConcept": "An animated skeleton formed around lingering death Essence, with enough self-awareness to seek power and a life of its own.",
   "creatureType": "Undead",
+  "preferredTerrains": [ "cave", "ruins" ],
   "startingTraitCount": 3,
   "startingFlawCount": 1,
   "startingSkillCount": 5,

@@ -3,6 +3,7 @@
   "displayName": "Sporeling",
   "speciesConcept": "A young plant creature that spreads through damp ground and protects itself with clouds of spores while its roots take hold.",
   "creatureType": "Plant",
+  "preferredTerrains": [ "forest", "swamp" ],
   "startingTraitCount": 3,
   "startingFlawCount": 1,
   "startingSkillCount": 5,

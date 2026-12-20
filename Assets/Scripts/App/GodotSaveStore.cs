@@ -69,6 +69,25 @@ namespace PortalMonster.App
 
             return true;
         }
+
+        public static bool Delete(string path = DefaultSavePath)
+        {
+            string absolutePath = ProjectSettings.GlobalizePath(path);
+            if (FileAccess.FileExists(path))
+            {
+                Error error = DirAccess.RemoveAbsolute(absolutePath);
+                if (error != Error.Ok)
+                {
+                    GD.PushError($"Failed to remove save file '{path}': {error}");
+                    return false;
+                }
+            }
+
+            string tempPath = ProjectSettings.GlobalizePath(TempSavePath);
+            if (FileAccess.FileExists(TempSavePath))
+                DirAccess.RemoveAbsolute(tempPath);
+            return true;
+        }
     }
 }
 

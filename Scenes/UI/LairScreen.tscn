@@ -1,0 +1,254 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Assets/Scripts/App/LairScreen.cs" id="1_lair"]
+[ext_resource type="ShaderMaterial" path="res://Assets/UI/FantasyBackdropMaterial.tres" id="2_backdrop"]
+
+[node name="LairScreen" type="Control"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lair")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = ExtResource("2_backdrop")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 132.0
+offset_right = -14.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="PageCard" type="PanelContainer" parent="Margin/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Margin/Scroll/PageCard"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.39, 1)
+theme_override_font_sizes/font_size = 38
+text = "THE LAIR"
+
+[node name="MonsterHeader" type="Label" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.84, 0.65, 1)
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 2
+
+[node name="CoreLairCard" type="PanelContainer" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionCard"
+
+[node name="CoreLairContent" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/CoreLairCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CoreTitleLabel" type="Label" parent="Margin/Scroll/PageCard/Content/CoreLairCard/CoreLairContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.9, 0.68, 1)
+theme_override_font_sizes/font_size = 23
+text = "THE CORE"
+
+[node name="CoreLabel" type="Label" parent="Margin/Scroll/PageCard/Content/CoreLairCard/CoreLairContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.39, 1)
+autowrap_mode = 2
+
+[node name="LairTitleLabel" type="Label" parent="Margin/Scroll/PageCard/Content/CoreLairCard/CoreLairContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.9, 0.68, 1)
+theme_override_font_sizes/font_size = 23
+text = "YOUR SANCTUARY"
+
+[node name="LairDescriptionLabel" type="Label" parent="Margin/Scroll/PageCard/Content/CoreLairCard/CoreLairContent"]
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="TerritoryCard" type="PanelContainer" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionCard"
+
+[node name="TerritoryContent" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/TerritoryCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TerritoryTitleLabel" type="Label" parent="Margin/Scroll/PageCard/Content/TerritoryCard/TerritoryContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.9, 0.68, 1)
+theme_override_font_sizes/font_size = 23
+text = "HUNTING GROUNDS"
+
+[node name="TerritoryLabel" type="Label" parent="Margin/Scroll/PageCard/Content/TerritoryCard/TerritoryContent"]
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="ChangeTerritoryButton" type="Button" parent="Margin/Scroll/PageCard/Content/TerritoryCard/TerritoryContent"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "Explore the Territory"
+
+[node name="ThreatLabel" type="Label" parent="Margin/Scroll/PageCard/Content/TerritoryCard/TerritoryContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.39, 1)
+autowrap_mode = 2
+
+[node name="ThreatProgressBar" type="ProgressBar" parent="Margin/Scroll/PageCard/Content/TerritoryCard/TerritoryContent"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+show_percentage = false
+
+[node name="EvolutionProgressLabel" type="Label" parent="Margin/Scroll/PageCard/Content/TerritoryCard/TerritoryContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.9, 0.68, 1)
+autowrap_mode = 2
+
+[node name="RatingsCard" type="PanelContainer" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionCard"
+
+[node name="RatingsContent" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/RatingsCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RatingsLabel" type="Label" parent="Margin/Scroll/PageCard/Content/RatingsCard/RatingsContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.9, 0.68, 1)
+theme_override_font_sizes/font_size = 23
+text = "TERRITORY RATINGS"
+
+[node name="RatingGrid" type="GridContainer" parent="Margin/Scroll/PageCard/Content/RatingsCard/RatingsContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 10
+
+[node name="FoodCell" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/RatingsCard/RatingsContent/RatingGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="FoodLabel" type="Label" parent="Margin/Scroll/PageCard/Content/RatingsCard/RatingsContent/RatingGrid/FoodCell"]
+layout_mode = 2
+text = "Food"
+
+[node name="FoodBar" type="ProgressBar" parent="Margin/Scroll/PageCard/Content/RatingsCard/RatingsContent/RatingGrid/FoodCell"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+show_percentage = false
+
+[node name="ResourcesCell" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/RatingsCard/RatingsContent/RatingGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="ResourcesLabel" type="Label" parent="Margin/Scroll/PageCard/Content/RatingsCard/RatingsContent/RatingGrid/ResourcesCell"]
+layout_mode = 2
+text = "Resources"
+
+[node name="ResourcesBar" type="ProgressBar" parent="Margin/Scroll/PageCard/Content/RatingsCard/RatingsContent/RatingGrid/ResourcesCell"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+show_percentage = false
+
+[node name="DangerCell" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/RatingsCard/RatingsContent/RatingGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="DangerLabel" type="Label" parent="Margin/Scroll/PageCard/Content/RatingsCard/RatingsContent/RatingGrid/DangerCell"]
+layout_mode = 2
+text = "Danger"
+
+[node name="DangerBar" type="ProgressBar" parent="Margin/Scroll/PageCard/Content/RatingsCard/RatingsContent/RatingGrid/DangerCell"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+show_percentage = false
+
+[node name="StabilityCell" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/RatingsCard/RatingsContent/RatingGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="StabilityLabel" type="Label" parent="Margin/Scroll/PageCard/Content/RatingsCard/RatingsContent/RatingGrid/StabilityCell"]
+layout_mode = 2
+text = "Stability"
+
+[node name="StabilityBar" type="ProgressBar" parent="Margin/Scroll/PageCard/Content/RatingsCard/RatingsContent/RatingGrid/StabilityCell"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+show_percentage = false
+
+[node name="StockpileCard" type="PanelContainer" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionCard"
+
+[node name="StockpileLabel" type="Label" parent="Margin/Scroll/PageCard/Content/StockpileCard"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.83, 1)
+autowrap_mode = 2
+
+[node name="ModulesCard" type="PanelContainer" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionCard"
+
+[node name="ModulesContent" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/ModulesCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ModulesLabel" type="Label" parent="Margin/Scroll/PageCard/Content/ModulesCard/ModulesContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.9, 0.68, 1)
+autowrap_mode = 2
+
+[node name="ModuleSlotsContainer" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/ModulesCard/ModulesContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="BuildDenButton" type="Button" parent="Margin/Scroll/PageCard/Content/ModulesCard/ModulesContent"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+text = "Build Sheltered Den"
+
+[node name="BuildWardButton" type="Button" parent="Margin/Scroll/PageCard/Content/ModulesCard/ModulesContent"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+text = "Build Portal Ward Relay"
+
+[node name="ExpandSlotsButton" type="Button" parent="Margin/Scroll/PageCard/Content/ModulesCard/ModulesContent"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+text = "Expand Lair"
+
+[node name="StatusLabel" type="Label" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.84, 0.65, 1)
+autowrap_mode = 2
+

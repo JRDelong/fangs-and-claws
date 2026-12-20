@@ -30,6 +30,19 @@ namespace PortalMonster.App
         public static Dictionary<string, SpellTagGroup> LoadSpellTagGroups() =>
             LoadDictionary<SpellTagGroup>($"{DataRoot}/spell_tags.json");
 
+        public static ThreatRulesetDef LoadThreatRuleset()
+        {
+            string json = ReadResText($"{DataRoot}/threat_levels.json");
+            return JsonSerializer.Deserialize<ThreatRulesetDef>(json, JsonOptions)
+                ?? throw new InvalidOperationException("Failed to deserialize threat_levels.json");
+        }
+
+        public static List<SRankHunterDef> LoadSRankHunters() =>
+            LoadList<SRankHunterDef>($"{DataRoot}/s_rank_hunters.json");
+
+        public static List<NationDef> LoadNations() =>
+            LoadList<NationDef>($"{DataRoot}/nations.json");
+
         public static List<MonsterFamilyDef> LoadFamilies(string folderPath)
         {
             var result = new List<MonsterFamilyDef>();

@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Assets/Scripts/App/TerritoryMapPanel.cs" id="1_map"]
+[ext_resource type="ShaderMaterial" path="res://Assets/UI/FantasyBackdropMaterial.tres" id="2_backdrop"]
+
+[node name="TerritoryMapPanel" type="Control"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_map")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = ExtResource("2_backdrop")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 132.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="PageCard" type="PanelContainer" parent="Margin/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Margin/Scroll/PageCard"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.39, 1)
+theme_override_font_sizes/font_size = 36
+text = "THE WILDS BEYOND"
+
+[node name="MonsterLabel" type="Label" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.81, 0.68, 1)
+autowrap_mode = 2
+
+[node name="MapCard" type="PanelContainer" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionCard"
+
+[node name="MapContent" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/MapCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MapHintLabel" type="Label" parent="Margin/Scroll/PageCard/Content/MapCard/MapContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.69, 0.76, 0.65, 1)
+text = "@ YOUR POSITION     ? UNCHARTED FRONTIER     FO / MT / SH / UR / RU / CA / SW BIOMES"
+autowrap_mode = 2
+
+[node name="TileGrid" type="GridContainer" parent="Margin/Scroll/PageCard/Content/MapCard/MapContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 9
+theme_override_constants/h_separation = 3
+theme_override_constants/v_separation = 3
+
+[node name="SelectionCard" type="PanelContainer" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionCard"
+
+[node name="SelectionContent" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/SelectionCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DetailLabel" type="Label" parent="Margin/Scroll/PageCard/Content/SelectionCard/SelectionContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.89, 0.81, 1)
+autowrap_mode = 2
+
+[node name="ClaimButton" type="Button" parent="Margin/Scroll/PageCard/Content/SelectionCard/SelectionContent"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "Claim Starting Territory"
+
+[node name="ExploreButton" type="Button" parent="Margin/Scroll/PageCard/Content/SelectionCard/SelectionContent"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "Explore This Square"
+
+[node name="StatusLabel" type="Label" parent="Margin/Scroll/PageCard/Content/SelectionCard/SelectionContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.84, 0.65, 1)
+autowrap_mode = 2
+
+[node name="EnterPortalButton" type="Button" parent="Margin/Scroll/PageCard/Content"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "Enter the Portal to the Human World"
+
+[node name="CloseButton" type="Button" parent="Margin/Scroll/PageCard/Content"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "Return to Lair"

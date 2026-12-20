@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Assets/Scripts/App/SettingsScreenController.cs" id="1_settings"]
+[ext_resource type="ShaderMaterial" path="res://Assets/UI/FantasyBackdropMaterial.tres" id="2_backdrop"]
+
+[node name="SettingsScreen" type="Control"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_settings")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.025, 0.035, 0.03, 0.92)
+material = ExtResource("2_backdrop")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Center" type="CenterContainer" parent="Margin"]
+layout_mode = 2
+
+[node name="SettingsCard" type="PanelContainer" parent="Margin/Center"]
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SectionCard"
+
+[node name="SettingsContent" type="VBoxContainer" parent="Margin/Center/SettingsCard"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="Margin/Center/SettingsCard/SettingsContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.39, 1)
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+text = "SETTINGS & PROFILE"
+
+[node name="AccountLabel" type="Label" parent="Margin/Center/SettingsCard/SettingsContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.81, 0.68, 1)
+horizontal_alignment = 1
+text = "Sign in to sync your monster and saves with Google."
+autowrap_mode = 2
+
+[node name="SoundHeader" type="Label" parent="Margin/Center/SettingsCard/SettingsContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.83, 0.68, 1)
+theme_override_font_sizes/font_size = 23
+text = "SOUND"
+
+[node name="MasterVolumeLabel" type="Label" parent="Margin/Center/SettingsCard/SettingsContent"]
+layout_mode = 2
+text = "Master Volume"
+
+[node name="MasterVolumeSlider" type="HSlider" parent="Margin/Center/SettingsCard/SettingsContent"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+min_value = 0.0
+max_value = 100.0
+value = 80.0
+
+[node name="MuteButton" type="CheckButton" parent="Margin/Center/SettingsCard/SettingsContent"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "Mute all sound"
+
+[node name="SaveHeader" type="Label" parent="Margin/Center/SettingsCard/SettingsContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.83, 0.68, 1)
+theme_override_font_sizes/font_size = 23
+text = "SAVE & GOOGLE ACCOUNT"
+
+[node name="GoogleSignInButton" type="Button" parent="Margin/Center/SettingsCard/SettingsContent"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Sign in with Google"
+
+[node name="LocalSaveButton" type="Button" parent="Margin/Center/SettingsCard/SettingsContent"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Save on This Device"
+
+[node name="CloudSaveButton" type="Button" parent="Margin/Center/SettingsCard/SettingsContent"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Save to Google Cloud"
+
+[node name="CloudLoadButton" type="Button" parent="Margin/Center/SettingsCard/SettingsContent"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Load Google Cloud Save"
+
+[node name="StatusLabel" type="Label" parent="Margin/Center/SettingsCard/SettingsContent"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.83, 0.68, 1)
+autowrap_mode = 2
+
+[node name="GameHeader" type="Label" parent="Margin/Center/SettingsCard/SettingsContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.83, 0.68, 1)
+theme_override_font_sizes/font_size = 23
+text = "GAME"
+
+[node name="ResetButton" type="Button" parent="Margin/Center/SettingsCard/SettingsContent"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Reset Local & Google Cloud Saves"
+
+[node name="QuitButton" type="Button" parent="Margin/Center/SettingsCard/SettingsContent"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Quit Game"
+
+[node name="CloseButton" type="Button" parent="Margin/Center/SettingsCard/SettingsContent"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Return to Game"
+
+[node name="ResetConfirmDialog" type="ConfirmationDialog" parent="."]
+title = "Reset Monster Progress?"
+dialog_text = "This will remove your current game progress. You will be asked to confirm once more before anything is deleted."
+ok_button_text = "Continue to Final Confirmation"
+cancel_button_text = "Keep Save"
+
+[node name="FinalResetConfirmDialog" type="ConfirmationDialog" parent="."]
+title = "Delete Local and Google Cloud Saves?"
+dialog_text = "This permanently deletes the save on this device and the Google Cloud save for the signed-in account, then opens monster creation. This cannot be undone."
+ok_button_text = "Delete Both Saves"
+cancel_button_text = "Cancel"

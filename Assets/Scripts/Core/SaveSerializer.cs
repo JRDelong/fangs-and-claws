@@ -1,10 +1,18 @@
 // Assets/Scripts/Core/SaveSerializer.cs
 using System;
+using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace PortalMonster.Core
 {
+    public enum GameLocation
+    {
+        Lair,
+        Territory,
+        HumanWorld
+    }
+
     public class GameSaveData
     {
         [JsonPropertyName("schemaVersion")]
@@ -24,11 +32,30 @@ namespace PortalMonster.Core
         [JsonConverter(typeof(JsonStringEnumConverter))]
         public ChassisType CurrentChassis { get; set; } = ChassisType.Standard;
 
+        [JsonPropertyName("currentLocation")]
+        [JsonConverter(typeof(JsonStringEnumConverter))]
+        public GameLocation CurrentLocation { get; set; } = GameLocation.Lair;
+
         [JsonPropertyName("evolution")]
         public EvolutionProgress Evolution { get; set; } = new();
 
+        [JsonPropertyName("worldThreat")]
+        public WorldThreatState WorldThreat { get; set; } = new();
+
+        [JsonPropertyName("worldTurn")]
+        public int WorldTurn { get; set; }
+
+        [JsonPropertyName("sRankAvailability")]
+        public SRankAvailabilityState SRankAvailability { get; set; } = new();
+
+        [JsonPropertyName("trustByNation")]
+        public Dictionary<string, int> TrustByNation { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
         [JsonPropertyName("lair")]
         public LairState Lair { get; set; } = new();
+
+        [JsonPropertyName("territoryMap")]
+        public TerritoryGridState TerritoryMap { get; set; } = new();
 
         [JsonPropertyName("bodyTintHex")]
         public string? BodyTintHex { get; set; }

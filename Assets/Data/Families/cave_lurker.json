@@ -3,6 +3,7 @@
   "displayName": "Cave Lurker",
   "speciesConcept": "A small ambush predator adapted to caves, fissures, and subterranean hunting grounds.",
   "creatureType": "Monstrosity",
+  "preferredTerrains": [ "cave", "mountains" ],
   "startingTraitCount": 3,
   "startingFlawCount": 1,
   "startingSkillCount": 5,

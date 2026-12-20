@@ -3,6 +3,7 @@
   "displayName": "Ember Sprite",
   "speciesConcept": "A tiny elemental spark that drifts through the world, growing brighter as it gathers Essence and survives danger.",
   "creatureType": "Elemental",
+  "preferredTerrains": [ "mountains", "ruins" ],
   "startingTraitCount": 3,
   "startingFlawCount": 1,
   "startingSkillCount": 5,

@@ -37,11 +37,12 @@ namespace PortalMonster.Core
             SizeCategory currentSize,
             ObserverProfile observer,
             bool inPopulatedHumanZone,
-            bool coverBrokenThisScene)
+            bool coverBrokenThisScene,
+            int threatCoverPenalty = 0)
         {
             bool effectiveBroken = coverBrokenThisScene || observer.BypassesMundaneCover;
             CoverEvaluation cover = MundaneCoverResolver.Evaluate(
-                monster, family, currentSize, inPopulatedHumanZone, effectiveBroken);
+                monster, family, currentSize, inPopulatedHumanZone, effectiveBroken, threatCoverPenalty);
 
             if (!effectiveBroken && observer.CoverTierPenalty > 0)
             {
@@ -101,10 +102,11 @@ namespace PortalMonster.Core
             int dieRoll,
             ObserverProfile observer,
             bool inPopulatedHumanZone,
-            bool coverBrokenThisScene)
+            bool coverBrokenThisScene,
+            int threatCoverPenalty = 0)
         {
             CoverEvaluation cover = EvaluateObserverCover(
-                monster, family, currentSize, observer, inPopulatedHumanZone, coverBrokenThisScene);
+                monster, family, currentSize, observer, inPopulatedHumanZone, coverBrokenThisScene, threatCoverPenalty);
 
             bool skillEligible = family.MundaneCover.CoveredSkills
                 .Exists(s => string.Equals(s, skillUsed, StringComparison.OrdinalIgnoreCase));

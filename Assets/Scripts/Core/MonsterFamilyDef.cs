@@ -152,6 +152,9 @@ namespace PortalMonster.Core
         [JsonPropertyName("mundaneCover")]
         public MundaneCoverProfile MundaneCover { get; set; } = new();
 
+        [JsonPropertyName("preferredTerrains")]
+        public List<string> PreferredTerrains { get; set; } = new();
+
 
         public int GetBaseHungerRating() => Size switch
         {

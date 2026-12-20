@@ -3,6 +3,7 @@
   "displayName": "Giantling",
   "speciesConcept": "A juvenile giant whose early strength and resilience hint at a future as a walking natural disaster.",
   "creatureType": "Giant",
+  "preferredTerrains": [ "mountains", "forest" ],
   "startingTraitCount": 3,
   "startingFlawCount": 1,
   "startingSkillCount": 5,

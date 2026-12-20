@@ -3,6 +3,7 @@
   "displayName": "Slime",
   "speciesConcept": "A simple ooze that can grow from an overlooked pest into a terrifying predator by consuming and adapting.",
   "creatureType": "Ooze",
+  "preferredTerrains": [ "swamp", "urban" ],
   "startingTraitCount": 3,
   "startingFlawCount": 1,
   "startingSkillCount": 5,

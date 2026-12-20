@@ -3,6 +3,7 @@
   "displayName": "Thorn Sprite",
   "speciesConcept": "A small fey predator that hides among roots and briars, then uses quick movement and hooked growths to defend its territory.",
   "creatureType": "Fey",
+  "preferredTerrains": [ "forest", "swamp" ],
   "startingTraitCount": 3,
   "startingFlawCount": 1,
   "startingSkillCount": 5,

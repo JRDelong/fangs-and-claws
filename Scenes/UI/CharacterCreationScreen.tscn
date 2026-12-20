@@ -1,0 +1,264 @@
+[gd_scene format=3 uid="uid://cu1jsslsar1f4"]
+
+[ext_resource type="Script" uid="uid://bl7avn1tuk0fn" path="res://Assets/Scripts/App/CharacterCreationScreen.cs" id="1_creation"]
+[ext_resource type="ShaderMaterial" path="res://Assets/UI/FantasyBackdropMaterial.tres" id="2_backdrop"]
+
+[node name="CharacterCreationScreen" type="Control" unique_id=453686911]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_creation")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = ExtResource("2_backdrop")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="PageCard" type="PanelContainer" parent="Margin/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Margin/Scroll/PageCard"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.39, 1)
+theme_override_font_sizes/font_size = 38
+text = "AWAKEN YOUR MONSTER"
+
+[node name="SubtitleLabel" type="Label" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.81, 0.68, 1)
+text = "Choose a bloodline. Shape its gifts. Give the creature a name and a home."
+autowrap_mode = 2
+
+[node name="Step1Card" type="PanelContainer" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionCard"
+
+[node name="Step1Content" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/Step1Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Step1Header" type="Label" parent="Margin/Scroll/PageCard/Content/Step1Card/Step1Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.9, 0.68, 1)
+theme_override_font_sizes/font_size = 24
+text = "01   NAME & SPECIES"
+
+[node name="NameEdit" type="LineEdit" parent="Margin/Scroll/PageCard/Content/Step1Card/Step1Content"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+placeholder_text = "Name your monster"
+
+[node name="SpeciesOption" type="OptionButton" parent="Margin/Scroll/PageCard/Content/Step1Card/Step1Content"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SpeciesSummaryLabel" type="Label" parent="Margin/Scroll/PageCard/Content/Step1Card/Step1Content"]
+custom_minimum_size = Vector2(0, 188)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.81, 0.84, 0.78, 1)
+autowrap_mode = 2
+
+[node name="Step2Card" type="PanelContainer" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionCard"
+
+[node name="Step2Content" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/Step2Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Step2Header" type="Label" parent="Margin/Scroll/PageCard/Content/Step2Card/Step2Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.9, 0.68, 1)
+theme_override_font_sizes/font_size = 24
+text = "02   ATTRIBUTES"
+
+[node name="PredatorArrayLabel" type="Label" parent="Margin/Scroll/PageCard/Content/Step2Card/Step2Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.8, 0.74, 1)
+text = "Choose the way your monster's natural talents are set."
+autowrap_mode = 2
+
+[node name="AttributeModeOption" type="OptionButton" parent="Margin/Scroll/PageCard/Content/Step2Card/Step2Content"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+
+[node name="ArrayPresetOption" type="OptionButton" parent="Margin/Scroll/PageCard/Content/Step2Card/Step2Content"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+
+[node name="PointBuyHelpLabel" type="Label" parent="Margin/Scroll/PageCard/Content/Step2Card/Step2Content"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.81, 0.68, 1)
+text = "Spend exactly 15 points. Each attribute starts from 1 to 4; final attributes cannot exceed 7."
+autowrap_mode = 2
+
+[node name="PointBuyAttributes" type="GridContainer" parent="Margin/Scroll/PageCard/Content/Step2Card/Step2Content"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 8
+
+[node name="Step3Card" type="PanelContainer" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionCard"
+
+[node name="Step3Content" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/Step3Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Step3Header" type="Label" parent="Margin/Scroll/PageCard/Content/Step3Card/Step3Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.9, 0.68, 1)
+theme_override_font_sizes/font_size = 24
+text = "03-04   ORIGIN & ATTRIBUTE BONUS"
+
+[node name="OriginOption" type="OptionButton" parent="Margin/Scroll/PageCard/Content/Step3Card/Step3Content"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+
+[node name="OriginBonusOption" type="OptionButton" parent="Margin/Scroll/PageCard/Content/Step3Card/Step3Content"]
+visible = false
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+
+[node name="TraitsCard" type="PanelContainer" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionCard"
+
+[node name="TraitsContent" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/TraitsCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TraitsHeader" type="Label" parent="Margin/Scroll/PageCard/Content/TraitsCard/TraitsContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.9, 0.68, 1)
+theme_override_font_sizes/font_size = 24
+text = "05   TRAITS (0/3)"
+
+[node name="TraitsHint" type="Label" parent="Margin/Scroll/PageCard/Content/TraitsCard/TraitsContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.63, 0.74, 0.65, 1)
+text = "Choose three gifts to define how your creature hunts, survives, or changes."
+autowrap_mode = 2
+
+[node name="TraitsList" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/TraitsCard/TraitsContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 7
+
+[node name="FlawSkillsCard" type="PanelContainer" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionCard"
+
+[node name="FlawSkillsContent" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/FlawSkillsCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Step5Header" type="Label" parent="Margin/Scroll/PageCard/Content/FlawSkillsCard/FlawSkillsContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.9, 0.68, 1)
+theme_override_font_sizes/font_size = 24
+text = "06   FLAW & 07   TRAINED SKILLS"
+
+[node name="FlawOption" type="OptionButton" parent="Margin/Scroll/PageCard/Content/FlawSkillsCard/FlawSkillsContent"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+
+[node name="FlawSummaryLabel" type="Label" parent="Margin/Scroll/PageCard/Content/FlawSkillsCard/FlawSkillsContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.71, 0.63, 1)
+autowrap_mode = 2
+
+[node name="SkillsHeader" type="Label" parent="Margin/Scroll/PageCard/Content/FlawSkillsCard/FlawSkillsContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.9, 0.68, 1)
+theme_override_font_sizes/font_size = 22
+text = "Choose 5 trained skills (0/5)"
+
+[node name="SkillsList" type="GridContainer" parent="Margin/Scroll/PageCard/Content/FlawSkillsCard/FlawSkillsContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+
+[node name="CoreLairCard" type="PanelContainer" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionCard"
+
+[node name="CoreLairContent" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/CoreLairCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Step6Header" type="Label" parent="Margin/Scroll/PageCard/Content/CoreLairCard/CoreLairContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.9, 0.68, 1)
+theme_override_font_sizes/font_size = 24
+text = "09-10   CORE & LAIR"
+
+[node name="CoreHelpLabel" type="Label" parent="Margin/Scroll/PageCard/Content/CoreLairCard/CoreLairContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.69, 0.76, 0.65, 1)
+text = "Every beginning monster bears an F-Rank Core. Choose its appearance."
+autowrap_mode = 2
+
+[node name="CoreOption" type="OptionButton" parent="Margin/Scroll/PageCard/Content/CoreLairCard/CoreLairContent"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+
+[node name="LairHelpLabel" type="Label" parent="Margin/Scroll/PageCard/Content/CoreLairCard/CoreLairContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.69, 0.76, 0.65, 1)
+text = "Choose a lair description. Each lair begins with a Core Chamber, two empty module slots, and its species seed module."
+autowrap_mode = 2
+
+[node name="LairOption" type="OptionButton" parent="Margin/Scroll/PageCard/Content/CoreLairCard/CoreLairContent"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+
+[node name="ErrorLabel" type="Label" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.43, 0.35, 1)
+autowrap_mode = 2
+
+[node name="CreateButton" type="Button" parent="Margin/Scroll/PageCard/Content"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.09, 0.08, 1)
+text = "AWAKEN THIS MONSTER"

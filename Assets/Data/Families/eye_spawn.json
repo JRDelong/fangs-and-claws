@@ -3,6 +3,7 @@
   "displayName": "Eye Spawn",
   "speciesConcept": "A tiny floating aberration born where reality is weak, with senses attuned to portals and magical anomalies.",
   "creatureType": "Aberration",
+  "preferredTerrains": [ "cave", "ruins" ],
   "startingTraitCount": 3,
   "startingFlawCount": 1,
   "startingSkillCount": 5,

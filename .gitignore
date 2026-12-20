@@ -432,6 +432,10 @@ FodyWeavers.xsd
 # Godot AI plugin files
 addons/godot_ai/
 
+# Local cloud provider credentials and Android Firebase setup
+Assets/Config/cloud_save_config.local.json
+android/build/google-services.json
+
 # C# / .NET build output
 bin/
 obj/
@@ -442,3 +446,6 @@ obj/
 *.suo
 *.userosscache
 *.sln.docstates
+
+android/build/
+ios/plugins/**/*.xcframework/

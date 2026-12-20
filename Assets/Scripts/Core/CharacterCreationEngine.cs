@@ -214,6 +214,8 @@ namespace PortalMonster.Core
             // Step 9 & 10: Core & Lair
             if (string.IsNullOrWhiteSpace(req.CoreAppearance))
                 errors.Add("Step 9: Core appearance description is required.");
+            if (string.IsNullOrWhiteSpace(req.LairDescription))
+                errors.Add("Step 10: Choose a starting lair description.");
 
             if (errors.Count > 0 || origin == null || flaw == null)
                 return false;

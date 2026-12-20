@@ -1,0 +1,157 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Assets/Scripts/App/HumanWorldScreen.cs" id="1_human_world"]
+[ext_resource type="ShaderMaterial" path="res://Assets/UI/FantasyBackdropMaterial.tres" id="2_backdrop"]
+
+[node name="HumanWorldScreen" type="Control"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_human_world")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.055, 0.045, 0.038, 1)
+material = ExtResource("2_backdrop")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 132.0
+offset_right = -14.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="PageCard" type="PanelContainer" parent="Margin/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Margin/Scroll/PageCard"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.39, 1)
+theme_override_font_sizes/font_size = 36
+text = "THE HUMAN WORLD"
+
+[node name="LocationLabel" type="Label" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.84, 0.69, 1)
+autowrap_mode = 2
+
+[node name="WorldCard" type="PanelContainer" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_type_variation = &"SectionCard"
+
+[node name="WorldContent" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/WorldCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="WorldHeader" type="Label" parent="Margin/Scroll/PageCard/Content/WorldCard/WorldContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.83, 0.68, 1)
+theme_override_font_sizes/font_size = 23
+text = "HUMAN DEFENSES"
+
+[node name="ThreatLabel" type="Label" parent="Margin/Scroll/PageCard/Content/WorldCard/WorldContent"]
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="DestinationLabel" type="Label" parent="Margin/Scroll/PageCard/Content/WorldCard/WorldContent"]
+layout_mode = 2
+text = "Portal destination"
+
+[node name="NationOption" type="OptionButton" parent="Margin/Scroll/PageCard/Content/WorldCard/WorldContent"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+
+[node name="MissionHeader" type="Label" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.83, 0.68, 1)
+theme_override_font_sizes/font_size = 23
+text = "AVAILABLE INCURSIONS"
+
+[node name="MissionCards" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AlleyCard" type="PanelContainer" parent="Margin/Scroll/PageCard/Content/MissionCards"]
+layout_mode = 2
+theme_type_variation = &"SectionCard"
+
+[node name="AlleyContent" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/MissionCards/AlleyCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AlleyTitle" type="Label" parent="Margin/Scroll/PageCard/Content/MissionCards/AlleyCard/AlleyContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.39, 1)
+theme_override_font_sizes/font_size = 22
+text = "Alley Scavenge"
+
+[node name="AlleyDescription" type="Label" parent="Margin/Scroll/PageCard/Content/MissionCards/AlleyCard/AlleyContent"]
+layout_mode = 2
+text = "Slip through a populated district, scavenge supplies, and avoid drawing notice."
+autowrap_mode = 2
+
+[node name="RunButton" type="Button" parent="Margin/Scroll/PageCard/Content/MissionCards/AlleyCard/AlleyContent"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Begin Alley Scavenge"
+
+[node name="PrecinctCard" type="PanelContainer" parent="Margin/Scroll/PageCard/Content/MissionCards"]
+layout_mode = 2
+theme_type_variation = &"SectionCard"
+
+[node name="PrecinctContent" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content/MissionCards/PrecinctCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PrecinctTitle" type="Label" parent="Margin/Scroll/PageCard/Content/MissionCards/PrecinctCard/PrecinctContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.39, 1)
+theme_override_font_sizes/font_size = 22
+text = "Precinct Perimeter"
+
+[node name="PrecinctDescription" type="Label" parent="Margin/Scroll/PageCard/Content/MissionCards/PrecinctCard/PrecinctContent"]
+layout_mode = 2
+text = "Scout a guarded district edge and test the strength of the local response."
+autowrap_mode = 2
+
+[node name="RunButton" type="Button" parent="Margin/Scroll/PageCard/Content/MissionCards/PrecinctCard/PrecinctContent"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Begin Precinct Perimeter"
+
+[node name="MissionLog" type="Label" parent="Margin/Scroll/PageCard/Content"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.84, 0.65, 1)
+autowrap_mode = 2
+
+[node name="ReturnToTerritoryButton" type="Button" parent="Margin/Scroll/PageCard/Content"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "Return Through the Portal"

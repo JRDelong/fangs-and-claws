@@ -17,8 +17,95 @@ namespace PortalMonster.App
 
         public GameSaveData? ActiveSave { get; private set; }
         public Color? BodyTint { get; private set; }
+        private ThreatRulesetDef _threatRules = new();
 
         public bool HasLoadedLair => ActiveSave != null;
+
+        public bool SetCurrentLocation(GameLocation location)
+        {
+            if (ActiveSave == null)
+                return false;
+            if (ActiveSave.CurrentLocation == location)
+                return true;
+
+            ActiveSave.CurrentLocation = location;
+            SaveNow();
+            EmitSignal(SignalName.LairChanged);
+            return true;
+        }
+
+        public override void _Ready()
+        {
+            _threatRules = GameDataLoader.LoadThreatRuleset();
+            LoadFromDisk(out _);
+        }
+
+        public ThreatTierResolution GetThreatStatus()
+        {
+            WorldThreatState state = ActiveSave?.WorldThreat ?? new WorldThreatState();
+            return ThreatLevelResolver.UpdateState(state, _threatRules);
+        }
+
+        public ThreatTierResolution AddThreatPoints(int points)
+        {
+            if (ActiveSave == null)
+                throw new InvalidOperationException("Create or load a monster before changing world threat.");
+
+            ThreatTierResolution result = ThreatLevelResolver.AddPoints(ActiveSave.WorldThreat, _threatRules, points);
+            SaveNow();
+            EmitSignal(SignalName.LairChanged);
+            return result;
+        }
+
+        public ThreatTierResolution AddWeightedThreatEvent(string eventId)
+        {
+            if (ActiveSave == null)
+                throw new InvalidOperationException("Create or load a monster before changing world threat.");
+
+            ThreatTierResolution result = ThreatLevelResolver.AddWeightedEvent(ActiveSave.WorldThreat, _threatRules, eventId);
+            SaveNow();
+            EmitSignal(SignalName.LairChanged);
+            return result;
+        }
+
+        public ThreatTierResolution AdvanceQuietTurn()
+        {
+            if (ActiveSave == null)
+                throw new InvalidOperationException("Create or load a monster before advancing the world.");
+
+            ThreatTierResolution result = ThreatLevelResolver.ApplyQuietTurn(ActiveSave.WorldThreat, _threatRules);
+            ActiveSave.WorldTurn++;
+            SaveNow();
+            EmitSignal(SignalName.LairChanged);
+            return result;
+        }
+
+        public bool SelectTerritory(string territoryId)
+        {
+            if (ActiveSave == null)
+            {
+                EmitSignal(SignalName.ActionFailed, "Create or load a monster before selecting territory.");
+                return false;
+            }
+
+            TerritoryBiomeDef? biome = TerritoryBiomeCatalog.All.FirstOrDefault(
+                item => string.Equals(item.Id, territoryId, StringComparison.OrdinalIgnoreCase));
+            if (biome == null)
+            {
+                EmitSignal(SignalName.ActionFailed, $"Unknown territory '{territoryId}'.");
+                return false;
+            }
+
+            ActiveSave.Lair.TerritoryId = biome.Id;
+            if (!SaveNow())
+            {
+                EmitSignal(SignalName.ActionFailed, "Could not save the territory selection.");
+                return false;
+            }
+
+            EmitSignal(SignalName.LairChanged);
+            return true;
+        }
 
         public void InitializeNewLair(
             CreatedMonster monster,
@@ -34,9 +121,12 @@ namespace PortalMonster.App
                 Evolution = new EvolutionProgress
                 {
                     EvolutionPoints = 0,
+                    TraitsPurchasedSinceCreation = 0,
                     CurrentFormName = family.DefaultEvolutionPath.FirstOrDefault() ?? family.DisplayName,
                     CurrentFormId = family.FamilyId
                 },
+                WorldThreat = new WorldThreatState(),
+                TerritoryMap = TerritoryGridState.CreateFor(family),
                 Lair = LairState.CreateStarter(family)
             };
 
@@ -48,6 +138,74 @@ namespace PortalMonster.App
             EmitSignal(SignalName.LairChanged);
         }
 
+        public TerritoryGridState GetTerritoryMapState()
+        {
+            if (ActiveSave == null)
+                return new TerritoryGridState();
+
+            bool changed = false;
+            ActiveSave.TerritoryMap ??= new TerritoryGridState();
+            TerritoryGridState map = ActiveSave.TerritoryMap;
+            if (string.IsNullOrWhiteSpace(map.StartingBiomeId))
+            {
+                MonsterFamilyDef? family = GameDataLoader.LoadFamilies($"{GameDataLoader.DataRoot}/Families")
+                    .FirstOrDefault(item => string.Equals(item.FamilyId, ActiveSave.Monster.FamilyId, StringComparison.OrdinalIgnoreCase));
+                map.StartingBiomeId = TerritoryBiomeCatalog.All.FirstOrDefault(
+                    biome => string.Equals(biome.Id, ActiveSave.Lair.TerritoryId, StringComparison.OrdinalIgnoreCase))?.Id
+                    ?? family?.PreferredTerrains.FirstOrDefault()
+                    ?? TerritoryBiomeCatalog.All[0].Id;
+                changed = true;
+            }
+            if (map.PlayerX < 0 || map.PlayerX >= TerritoryGridState.MapWidth || map.PlayerY < 0 || map.PlayerY >= TerritoryGridState.MapHeight)
+            {
+                map.PlayerX = TerritoryGridState.StartX;
+                map.PlayerY = TerritoryGridState.StartY;
+                changed = true;
+            }
+            if (map.ExploredCellIds.Count == 0)
+            {
+                map.Reveal(map.PlayerX, map.PlayerY);
+                changed = true;
+            }
+            if (changed) SaveNow();
+            return map;
+        }
+
+        public bool TryMoveOnTerritoryGrid(int targetX, int targetY, out bool newlyExplored)
+        {
+            newlyExplored = false;
+            if (ActiveSave == null)
+            {
+                EmitSignal(SignalName.ActionFailed, "Create or load a monster before exploring.");
+                return false;
+            }
+            if (string.IsNullOrWhiteSpace(ActiveSave.Lair.TerritoryId))
+            {
+                EmitSignal(SignalName.ActionFailed, "Claim a starting territory before exploring the surrounding land.");
+                return false;
+            }
+
+            TerritoryGridState map = GetTerritoryMapState();
+            if (targetX < 0 || targetX >= TerritoryGridState.MapWidth || targetY < 0 || targetY >= TerritoryGridState.MapHeight ||
+                Math.Abs(targetX - map.PlayerX) + Math.Abs(targetY - map.PlayerY) != 1)
+            {
+                EmitSignal(SignalName.ActionFailed, "Move one tile at a time to a neighboring square.");
+                return false;
+            }
+
+            newlyExplored = !map.IsExplored(targetX, targetY);
+            map.Reveal(targetX, targetY);
+            map.PlayerX = targetX;
+            map.PlayerY = targetY;
+            if (!SaveNow())
+            {
+                EmitSignal(SignalName.ActionFailed, "Could not save map progress.");
+                return false;
+            }
+            EmitSignal(SignalName.LairChanged);
+            return true;
+        }
+
         public bool LoadFromDisk(out string error)
         {
             if (!GodotSaveStore.TryLoad(out GameSaveData? loaded, out Color? tint, out error) || loaded == null)
@@ -56,6 +214,38 @@ namespace PortalMonster.App
             ActiveSave = loaded;
             BodyTint = tint;
             EmitSignal(SignalName.LairChanged);
+            return true;
+        }
+
+        public bool ResetCurrentSave()
+        {
+            if (!GodotSaveStore.Delete())
+                return false;
+
+            ActiveSave = null;
+            BodyTint = null;
+            EmitSignal(SignalName.LairChanged);
+            return true;
+        }
+
+        public bool LoadSerializedSave(GameSaveData loaded, out string error)
+        {
+            if (loaded == null || string.IsNullOrWhiteSpace(loaded.Monster.FamilyId))
+            {
+                error = "Save data is missing monster details.";
+                return false;
+            }
+            ActiveSave = loaded;
+            BodyTint = !string.IsNullOrWhiteSpace(loaded.BodyTintHex) && Color.HtmlIsValid(loaded.BodyTintHex)
+                ? Color.FromHtml(loaded.BodyTintHex)
+                : null;
+            if (!SaveNow())
+            {
+                error = "Cloud save loaded, but the local save could not be written.";
+                return false;
+            }
+            EmitSignal(SignalName.LairChanged);
+            error = string.Empty;
             return true;
         }
 

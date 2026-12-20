@@ -29,7 +29,7 @@ namespace PortalMonster.App
                 _groups[group.Key] = group.Value;
             _builder = new SpellBuilderEngine(_groups);
 
-            var content = GetNode("Margin/Scroll/Content");
+            var content = GetNode("Margin/Scroll/PageCard/Content");
             _nameEdit = content.GetNode<LineEdit>("NameEdit");
             _descriptionEdit = content.GetNode<TextEdit>("DescriptionEdit");
             _categoryOption = content.GetNode<OptionButton>("CategoryOption");

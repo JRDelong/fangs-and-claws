@@ -3,6 +3,7 @@
   "displayName": "Rat Pup",
   "speciesConcept": "A quick, adaptable scavenger that survives among stronger predators through speed, numbers, and resourcefulness.",
   "creatureType": "Beast",
+  "preferredTerrains": [ "urban", "ruins" ],
   "startingTraitCount": 3,
   "startingFlawCount": 1,
   "startingSkillCount": 5,

@@ -1,0 +1,110 @@
+{
+  "quietTurnDecayPercent": 5,
+  "awakeningFloor": 2000,
+  "pointWeights": {
+    "civilian_injury": 1,
+    "minor_property_hit": 1,
+    "defeated_officer": 5,
+    "destroyed_vehicle": 5,
+    "downed_hunter": 25,
+    "demolished_city_block": 150
+  },
+  "tiers": [
+    {
+      "tier": 0,
+      "label": "Unnoticed",
+      "minimumScore": 0,
+      "maximumScore": 49,
+      "worldStage": 1,
+      "manaAwakened": false,
+      "coverPenalty": 0,
+      "primaryResponsePool": ["civilian", "patrol_officer"],
+      "technologyProfile": "conventional",
+      "equipment": ["firearms", "tasers", "heavy_rifles", "armored_vehicles", "incendiaries"]
+    },
+    {
+      "tier": 1,
+      "label": "Nuisance",
+      "minimumScore": 50,
+      "maximumScore": 199,
+      "worldStage": 1,
+      "manaAwakened": false,
+      "coverPenalty": 0,
+      "primaryResponsePool": ["patrol_officer", "cctv_camera"],
+      "technologyProfile": "conventional",
+      "equipment": ["firearms", "tasers", "heavy_rifles", "armored_vehicles", "incendiaries"]
+    },
+    {
+      "tier": 2,
+      "label": "Containment",
+      "minimumScore": 200,
+      "maximumScore": 699,
+      "worldStage": 1,
+      "manaAwakened": false,
+      "coverPenalty": 1,
+      "primaryResponsePool": ["swat_unit", "thermal_or_biometric_sensor"],
+      "technologyProfile": "conventional",
+      "equipment": ["firearms", "tasers", "heavy_rifles", "armored_vehicles", "incendiaries"]
+    },
+    {
+      "tier": 3,
+      "label": "Military Quarantine",
+      "minimumScore": 700,
+      "maximumScore": 1999,
+      "worldStage": 1,
+      "manaAwakened": false,
+      "coverPenalty": 1,
+      "primaryResponsePool": ["national_guard", "armored_ifv", "thermal_or_biometric_sensor"],
+      "technologyProfile": "conventional",
+      "equipment": ["firearms", "tasers", "heavy_rifles", "armored_vehicles", "incendiaries"]
+    },
+    {
+      "tier": 4,
+      "label": "First Awakening",
+      "minimumScore": 2000,
+      "maximumScore": 4999,
+      "worldStage": 2,
+      "manaAwakened": true,
+      "coverPenalty": 2,
+      "primaryResponsePool": ["national_guard", "hunter_e_rank", "hunter_d_rank"],
+      "technologyProfile": "mana_blended",
+      "equipment": ["firearms", "tasers", "heavy_rifles", "armored_vehicles", "incendiaries", "enchanted_melee_gear", "barrier_charms", "mana_suppressing_nets", "mana_reactor_batteries"]
+    },
+    {
+      "tier": 5,
+      "label": "Guild Mobilization",
+      "minimumScore": 5000,
+      "maximumScore": 9999,
+      "worldStage": 3,
+      "manaAwakened": true,
+      "coverPenalty": 2,
+      "primaryResponsePool": ["hunter_c_rank", "hunter_b_rank", "mana_net_team"],
+      "technologyProfile": "mana_blended",
+      "equipment": ["firearms", "tasers", "heavy_rifles", "armored_vehicles", "incendiaries", "enchanted_melee_gear", "barrier_charms", "mana_suppressing_nets", "mana_reactor_batteries"]
+    },
+    {
+      "tier": 6,
+      "label": "National Calamity",
+      "minimumScore": 10000,
+      "maximumScore": 24999,
+      "worldStage": 4,
+      "manaAwakened": true,
+      "coverPenalty": 3,
+      "primaryResponsePool": ["hunter_a_rank", "artillery_battery"],
+      "technologyProfile": "mana_blended",
+      "equipment": ["firearms", "tasers", "heavy_rifles", "armored_vehicles", "incendiaries", "enchanted_melee_gear", "barrier_charms", "mana_suppressing_nets", "mana_reactor_batteries"]
+    },
+    {
+      "tier": 7,
+      "label": "Extinction Event",
+      "minimumScore": 25000,
+      "maximumScore": null,
+      "worldStage": 5,
+      "manaAwakened": true,
+      "coverPenalty": 3,
+      "primaryResponsePool": ["hunter_s_rank", "mana_reactor_battery"],
+      "technologyProfile": "mana_blended",
+      "equipment": ["firearms", "tasers", "heavy_rifles", "armored_vehicles", "incendiaries", "enchanted_melee_gear", "barrier_charms", "mana_suppressing_nets", "mana_reactor_batteries"]
+    }
+  ]
+}

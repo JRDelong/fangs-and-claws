@@ -3,6 +3,7 @@
   "displayName": "Goblin",
   "speciesConcept": "An adaptable humanoid that survives through tools, cunning, beasts, and the strength of its tribe.",
   "creatureType": "Humanoid",
+  "preferredTerrains": [ "forest", "ruins", "urban" ],
   "startingTraitCount": 3,
   "startingFlawCount": 1,
   "startingSkillCount": 5,

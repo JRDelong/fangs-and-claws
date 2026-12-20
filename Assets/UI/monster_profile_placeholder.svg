@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="72%">
+      <stop offset="0" stop-color="#385447"/>
+      <stop offset="1" stop-color="#101915"/>
+    </radialGradient>
+    <linearGradient id="hide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8d7650"/>
+      <stop offset="1" stop-color="#3f493a"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="28" fill="url(#bg)"/>
+  <circle cx="96" cy="96" r="78" fill="none" stroke="#c69a4f" stroke-width="3" opacity=".8"/>
+  <path d="M48 71 56 28 82 51 Q96 42 110 51 L137 27 144 72 Q159 88 155 117 L141 150 118 160 96 151 74 160 51 148 37 116 Q33 88 48 71Z" fill="url(#hide)" stroke="#d2ad68" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M60 85 Q74 68 88 86 L85 101 Q71 107 60 97Z M104 86 Q119 68 133 85 L132 98 Q119 108 106 101Z" fill="#15221c"/>
+  <path d="M66 88 82 91 69 96Z M110 91 127 88 123 96Z" fill="#e7b64f"/>
+  <path d="M82 119 Q96 126 110 119 L104 137 96 140 88 137Z" fill="#1c211b" stroke="#d2ad68" stroke-width="2"/>
+  <path d="M52 113 34 126 M140 113 158 126 M73 145 69 166 M119 145 123 166" stroke="#d2ad68" stroke-width="4" stroke-linecap="round"/>
+</svg>

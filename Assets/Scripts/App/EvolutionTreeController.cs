@@ -139,7 +139,10 @@ namespace PortalMonster.App
             }
 
             if (_families.TryGetValue(_lair.ActiveSave.Monster.FamilyId, out MonsterFamilyDef? family))
+            {
+                NormalizePurchasedTraitCount(_lair.ActiveSave, family);
                 RestoreCurrentFormId(_lair.ActiveSave, family);
+            }
 
             SyncStockpileIntoEvolutionMaterials(_lair.ActiveSave);
             return _evolutionEngine.CanEvolve(
@@ -165,6 +168,8 @@ namespace PortalMonster.App
 
             GameSaveData save = _lair.ActiveSave;
             CreatedMonster monster = save.Monster;
+            if (_families.TryGetValue(monster.FamilyId, out MonsterFamilyDef? family))
+                NormalizePurchasedTraitCount(save, family);
 
             if (!_traits.TryGetValue(traitId, out TraitDef? trait))
             {
@@ -211,6 +216,7 @@ namespace PortalMonster.App
 
             save.Evolution.EvolutionPoints -= epCost;
             monster.TraitIds.Add(trait.TraitId);
+            save.Evolution.TraitsPurchasedSinceCreation = Math.Max(0, save.Evolution.TraitsPurchasedSinceCreation) + 1;
             RecalculateMonsterStats(save);
             RefreshRig(save);
             _lair.SaveNow();
@@ -244,6 +250,7 @@ namespace PortalMonster.App
             }
 
             RestoreCurrentFormId(save, family);
+            NormalizePurchasedTraitCount(save, family);
 
             // Copy lair stockpile into EvolutionProgress.Materials before checking gates
             SyncStockpileIntoEvolutionMaterials(save);
@@ -312,6 +319,16 @@ namespace PortalMonster.App
                 activeTraits,
                 activeFlaw,
                 save.Monster.ThreatBonus);
+        }
+
+        private static void NormalizePurchasedTraitCount(GameSaveData save, MonsterFamilyDef family)
+        {
+            if (save.Evolution.TraitsPurchasedSinceCreation >= 0)
+                return;
+
+            save.Evolution.TraitsPurchasedSinceCreation = Math.Max(
+                0,
+                save.Monster.TraitIds.Count - family.StartingTraitCount);
         }
 
         private void RefreshRig(GameSaveData save)

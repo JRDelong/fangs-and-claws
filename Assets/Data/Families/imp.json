@@ -3,6 +3,7 @@
   "displayName": "Imp",
   "speciesConcept": "A small fiend that survives through guile, mobility, and opportunistic bargains before growing into a dangerous power broker.",
   "creatureType": "Fiend",
+  "preferredTerrains": [ "urban", "ruins" ],
   "startingTraitCount": 3,
   "startingFlawCount": 1,
   "startingSkillCount": 5,

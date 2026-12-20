@@ -5,9 +5,17 @@
 [ext_resource type="Script" uid="uid://dad3x10twceiq" path="res://Assets/Scripts/App/LairController.cs" id="3_5vw27"]
 [ext_resource type="Script" uid="uid://db52fvbpx1ymy" path="res://Assets/Scripts/App/CreationController.cs" id="4_kek77"]
 [ext_resource type="Script" uid="uid://cgllvk3v7jcy1" path="res://Assets/Scripts/App/EvolutionTreeController.cs" id="5_4c57u"]
+[ext_resource type="Script" path="res://Assets/Scripts/App/CloudSaveController.cs" id="cloud_save_controller"]
 [ext_resource type="Script" uid="uid://cwnxd2p8brj56" path="res://Assets/Scripts/App/GameHudBinder.cs" id="6_efxa6"]
-[ext_resource type="PackedScene" uid="uid://cu1jsslsar1f4" path="res://CharacterCreationScreen.tscn" id="7_272bh"]
-[ext_resource type="PackedScene" path="res://SpellBuilderPanel.tscn" id="8_spell_builder"]
+[ext_resource type="PackedScene" uid="uid://cu1jsslsar1f4" path="res://Scenes/UI/CharacterCreationScreen.tscn" id="7_272bh"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/SpellBuilderPanel.tscn" id="8_spell_builder"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/TerritoryMapPanel.tscn" id="9_territory_map"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/LairScreen.tscn" id="10_lair_screen"]
+[ext_resource type="ShaderMaterial" path="res://Assets/UI/FantasyBackdropMaterial.tres" id="11_backdrop"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/MainMenu.tscn" id="12_main_menu"]
+[ext_resource type="Texture2D" path="res://Assets/UI/monster_profile_placeholder.svg" id="13_profile_placeholder"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/HumanWorldScreen.tscn" id="14_human_world"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/SettingsScreen.tscn" id="15_settings"]
 
 [node name="Main" type="Node" unique_id=1678145401]
 
@@ -43,9 +51,19 @@ MonsterRigPath = NodePath("../MonsterRig")
 script = ExtResource("1_7mycd")
 LairControllerPath = NodePath("../LairController")
 
+[node name="CloudSaveController" type="Node" parent="."]
+script = ExtResource("cloud_save_controller")
+LairControllerPath = NodePath("../LairController")
+
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=2112325016]
 
 [node name="SpellBuilderPanel" parent="HudLayer" instance=ExtResource("8_spell_builder")]
+
+[node name="TerritoryMapPanel" parent="HudLayer" instance=ExtResource("9_territory_map")]
+
+[node name="LairScreen" parent="HudLayer" instance=ExtResource("10_lair_screen")]
+
+[node name="HumanWorldScreen" parent="HudLayer" instance=ExtResource("14_human_world")]
 
 [node name="GameHud" type="Control" parent="HudLayer" unique_id=1824746122]
 layout_mode = 1
@@ -56,41 +74,162 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("6_efxa6")
 
-[node name="TestControls" type="VBoxContainer" parent="HudLayer/GameHud" unique_id=1430590761]
+[node name="Backdrop" type="ColorRect" parent="HudLayer/GameHud"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = 24.0
-offset_right = -24.0
-offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.035, 0.055, 0.048, 1)
+material = ExtResource("11_backdrop")
+
+[node name="Margin" type="MarginContainer" parent="HudLayer/GameHud"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CreateRatPupButton" type="Button" parent="HudLayer/GameHud/TestControls" unique_id=1335113109]
+[node name="Scroll" type="ScrollContainer" parent="HudLayer/GameHud/Margin"]
 layout_mode = 2
-text = "Create Rat Pup"
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="RunAlleyButton" type="Button" parent="HudLayer/GameHud/TestControls" unique_id=1564566419]
+[node name="PageCard" type="PanelContainer" parent="HudLayer/GameHud/Margin/Scroll"]
 layout_mode = 2
-text = "Run Alley Mission"
+size_flags_horizontal = 3
 
-[node name="BuyClawsButton" type="Button" parent="HudLayer/GameHud/TestControls" unique_id=2076991554]
+[node name="DashboardContent" type="VBoxContainer" parent="HudLayer/GameHud/Margin/Scroll/PageCard"]
 layout_mode = 2
-text = "Buy Claws (3 EP)"
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
 
-[node name="OpenSpellBuilderButton" type="Button" parent="HudLayer/GameHud/TestControls"]
-layout_mode = 2
-text = "Create Spell"
+[node name="ProfileBanner" type="PanelContainer" parent="HudLayer/GameHud"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 120.0
+grow_horizontal = 2
+z_index = 10
+theme_type_variation = &"SectionCard"
 
-[node name="StatusLabel" type="Label" parent="HudLayer/GameHud/TestControls" unique_id=461086097]
+[node name="ProfileContent" type="HBoxContainer" parent="HudLayer/GameHud/ProfileBanner"]
 layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ProfileImage" type="TextureRect" parent="HudLayer/GameHud/ProfileBanner/ProfileContent"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("13_profile_placeholder")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ProfileText" type="VBoxContainer" parent="HudLayer/GameHud/ProfileBanner/ProfileContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+alignment = 1
+
+[node name="ProfileName" type="Label" parent="HudLayer/GameHud/ProfileBanner/ProfileContent/ProfileText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.39, 1)
+theme_override_font_sizes/font_size = 23
+text = "Monster Profile"
 autowrap_mode = 2
+
+[node name="ProfileStage" type="Label" parent="HudLayer/GameHud/ProfileBanner/ProfileContent/ProfileText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.81, 0.68, 1)
+text = "Evolution Stage 0"
+autowrap_mode = 2
+
+[node name="SettingsButton" type="Button" parent="HudLayer/GameHud/ProfileBanner/ProfileContent"]
+custom_minimum_size = Vector2(96, 56)
+layout_mode = 2
+text = "Settings"
+
+[node name="TitleLabel" type="Label" parent="HudLayer/GameHud/Margin/Scroll/PageCard/DashboardContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.39, 1)
+theme_override_font_sizes/font_size = 40
+text = "FANGS & CLAWS"
+
+[node name="SubtitleLabel" type="Label" parent="HudLayer/GameHud/Margin/Scroll/PageCard/DashboardContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.81, 0.68, 1)
+text = "A world of old magic. A lair of your own. A monster becoming legend."
+autowrap_mode = 2
+
+[node name="ThreatLabel" type="Label" parent="HudLayer/GameHud/Margin/Scroll/PageCard/DashboardContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.83, 0.68, 1)
+autowrap_mode = 2
+
+[node name="ThreatProgressBar" type="ProgressBar" parent="HudLayer/GameHud/Margin/Scroll/PageCard/DashboardContent"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+show_percentage = false
+
+[node name="NationOption" type="OptionButton" parent="HudLayer/GameHud/Margin/Scroll/PageCard/DashboardContent"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="HudLayer/GameHud/Margin/Scroll/PageCard/DashboardContent" unique_id=461086097]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 2
+
+[node name="NavigationGrid" type="GridContainer" parent="HudLayer/GameHud/Margin/Scroll/PageCard/DashboardContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="RunAlleyButton" type="Button" parent="HudLayer/GameHud/Margin/Scroll/PageCard/DashboardContent/NavigationGrid" unique_id=1564566419]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+text = "Run Mission"
+
+[node name="OpenTerritoryMapButton" type="Button" parent="HudLayer/GameHud/Margin/Scroll/PageCard/DashboardContent/NavigationGrid"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+text = "Territory Map"
+
+[node name="OpenLairScreenButton" type="Button" parent="HudLayer/GameHud/Margin/Scroll/PageCard/DashboardContent/NavigationGrid"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+text = "Manage Lair"
+
+[node name="OpenSpellBuilderButton" type="Button" parent="HudLayer/GameHud/Margin/Scroll/PageCard/DashboardContent/NavigationGrid"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+text = "Spell Forge"
+
+[node name="QuietTurnButton" type="Button" parent="HudLayer/GameHud/Margin/Scroll/PageCard/DashboardContent/NavigationGrid"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+text = "Pass Quiet Turn"
 
 [node name="Control" parent="HudLayer" unique_id=453686911 instance=ExtResource("7_272bh")]
 
-[connection signal="pressed" from="HudLayer/GameHud/TestControls/CreateRatPupButton" to="HudLayer/GameHud" method="OnQuickCreateRatPupPressed"]
-[connection signal="pressed" from="HudLayer/GameHud/TestControls/RunAlleyButton" to="HudLayer/GameHud" method="OnRunAlleyMissionPressed"]
-[connection signal="pressed" from="HudLayer/GameHud/TestControls/BuyClawsButton" to="HudLayer/GameHud" method="OnBuyClawsTraitPressed"]
-[connection signal="pressed" from="HudLayer/GameHud/TestControls/OpenSpellBuilderButton" to="HudLayer/GameHud" method="OnOpenSpellBuilderPressed"]
+[node name="MainMenu" parent="HudLayer" instance=ExtResource("12_main_menu")]
+
+[node name="SettingsScreen" parent="HudLayer" instance=ExtResource("15_settings")]
+
+[connection signal="pressed" from="HudLayer/GameHud/Margin/Scroll/PageCard/DashboardContent/NavigationGrid/RunAlleyButton" to="HudLayer/GameHud" method="OnRunAlleyMissionPressed"]
+[connection signal="pressed" from="HudLayer/GameHud/Margin/Scroll/PageCard/DashboardContent/NavigationGrid/OpenSpellBuilderButton" to="HudLayer/GameHud" method="OnOpenSpellBuilderPressed"]
+[connection signal="pressed" from="HudLayer/GameHud/Margin/Scroll/PageCard/DashboardContent/NavigationGrid/OpenTerritoryMapButton" to="HudLayer/GameHud" method="OnOpenTerritoryMapPressed"]
+[connection signal="pressed" from="HudLayer/GameHud/Margin/Scroll/PageCard/DashboardContent/NavigationGrid/OpenLairScreenButton" to="HudLayer/GameHud" method="OnOpenLairScreenPressed"]
+[connection signal="pressed" from="HudLayer/GameHud/Margin/Scroll/PageCard/DashboardContent/NavigationGrid/QuietTurnButton" to="HudLayer/GameHud" method="OnQuietTurnPressed"]
+[connection signal="pressed" from="HudLayer/GameHud/ProfileBanner/ProfileContent/SettingsButton" to="HudLayer/GameHud" method="OnOpenSettingsPressed"]

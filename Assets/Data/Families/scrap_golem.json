@@ -3,6 +3,7 @@
   "displayName": "Scrap Golem",
   "speciesConcept": "A small construct pieced together from abandoned tools and broken armor, learning to repair itself from whatever its lair can salvage.",
   "creatureType": "Construct",
+  "preferredTerrains": [ "urban", "ruins", "mountains" ],
   "startingTraitCount": 3,
   "startingFlawCount": 1,
   "startingSkillCount": 5,

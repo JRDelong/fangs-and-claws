@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Assets/Scripts/App/SpellBuilderPanel.cs" id="1_spell_builder"]
+[ext_resource type="ShaderMaterial" path="res://Assets/UI/FantasyBackdropMaterial.tres" id="2_backdrop"]
+
+[node name="SpellBuilderPanel" type="Control"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_spell_builder")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.035, 0.055, 0.048, 1)
+material = ExtResource("2_backdrop")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_left = 0.02
+anchor_top = 0.015
+anchor_right = 0.98
+anchor_bottom = 0.985
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PageCard" type="PanelContainer" parent="Margin/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Margin/Scroll/PageCard"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.39, 1)
+theme_override_font_sizes/font_size = 38
+text = "RITUAL FOUNDRY"
+
+[node name="InstructionsLabel" type="Label" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.81, 0.68, 1)
+text = "Bind strange effects into a creature-born spell. Choose its nature, then give the working a name."
+autowrap_mode = 2
+
+[node name="NameEdit" type="LineEdit" parent="Margin/Scroll/PageCard/Content"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+placeholder_text = "Name your spell"
+
+[node name="CategoryOption" type="OptionButton" parent="Margin/Scroll/PageCard/Content"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+
+[node name="TagList" type="VBoxContainer" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SelectionLabel" type="Label" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="DescriptionEdit" type="TextEdit" parent="Margin/Scroll/PageCard/Content"]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+placeholder_text = "Describe how the spell looks or behaves"
+
+[node name="BuildButton" type="Button" parent="Margin/Scroll/PageCard/Content"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+text = "Build and Save Spell"
+
+[node name="MessageLabel" type="Label" parent="Margin/Scroll/PageCard/Content"]
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="CloseButton" type="Button" parent="Margin/Scroll/PageCard/Content"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "Return to Game"

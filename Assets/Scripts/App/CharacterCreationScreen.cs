@@ -35,10 +35,11 @@ namespace PortalMonster.App
 		private Label _traitsHeader = null!;
 		private VBoxContainer _traitsList = null!;
 		private OptionButton _flawOption = null!;
+		private Label _flawSummary = null!;
 		private Label _skillsHeader = null!;
 		private GridContainer _skillsList = null!;
-		private LineEdit _coreEdit = null!;
-		private LineEdit _lairEdit = null!;
+		private OptionButton _coreOption = null!;
+		private OptionButton _lairOption = null!;
 		private Label _errorLabel = null!;
 		private Button _createButton = null!;
 
@@ -47,34 +48,56 @@ namespace PortalMonster.App
 		private readonly List<FlawDef> _flaws = new();
 		private readonly Dictionary<string, CheckBox> _traitChecks = new(StringComparer.OrdinalIgnoreCase);
 		private readonly Dictionary<string, CheckBox> _skillChecks = new(StringComparer.OrdinalIgnoreCase);
+		private static readonly string[] CoreAppearances =
+		{
+			"Crimson crystal", "Black pearl", "Living amber", "Bone sphere", "Floating flame"
+		};
+		private static readonly (string Label, string Description)[] LairOptions =
+		{
+			("Ruined Watchtower Burrow", "Abandoned burrow beneath a ruined watchtower"),
+			("Ancient Root Hollow", "A hollow chamber hidden beneath the roots of an old forest"),
+			("High Crag Den", "A sheltered lair carved into a mountain crag"),
+			("Tideworn Grotto", "A sea cave reached through a narrow break in the shore"),
+			("Understreet Nest", "A hidden nest beneath the alleys and streets of a city"),
+			("Fallen Keep Vault", "A sealed chamber beneath a ruined fortress"),
+			("Fissure Deep", "A deep cavern behind a narrow stone fissure"),
+			("Reedbound Hollow", "A raised den concealed among swamp reeds")
+		};
 
 		public override void _Ready()
 		{
 			_creation = GetNode<CreationController>(CreationControllerPath);
 
-			Node content = GetNode("Margin/Scroll/Content");
-			_nameEdit = content.GetNode<LineEdit>("NameEdit");
-			_speciesOption = content.GetNode<OptionButton>("SpeciesOption");
-			_speciesSummary = content.GetNode<Label>("SpeciesSummaryLabel");
-			_arrayPresetOption = content.GetNode<OptionButton>("ArrayPresetOption");
-			_attributeModeOption = content.GetNode<OptionButton>("AttributeModeOption");
-			_pointBuyHelp = content.GetNode<Label>("PointBuyHelpLabel");
-			_pointBuyAttributes = content.GetNode<GridContainer>("PointBuyAttributes");
-			_originOption = content.GetNode<OptionButton>("OriginOption");
-			_originBonusOption = content.GetNode<OptionButton>("OriginBonusOption");
-			_traitsHeader = content.GetNode<Label>("TraitsHeader");
-			_traitsList = content.GetNode<VBoxContainer>("TraitsList");
-			_flawOption = content.GetNode<OptionButton>("FlawOption");
-			_skillsHeader = content.GetNode<Label>("SkillsHeader");
-			_skillsList = content.GetNode<GridContainer>("SkillsList");
-			_coreEdit = content.GetNode<LineEdit>("CoreEdit");
-			_lairEdit = content.GetNode<LineEdit>("LairEdit");
-			_errorLabel = content.GetNode<Label>("ErrorLabel");
-			_createButton = content.GetNode<Button>("CreateButton");
+			Node content = GetNode("Margin/Scroll/PageCard/Content");
+			_nameEdit = FindPart<LineEdit>(content, "NameEdit");
+			_speciesOption = FindPart<OptionButton>(content, "SpeciesOption");
+			_speciesSummary = FindPart<Label>(content, "SpeciesSummaryLabel");
+			_arrayPresetOption = FindPart<OptionButton>(content, "ArrayPresetOption");
+			_attributeModeOption = FindPart<OptionButton>(content, "AttributeModeOption");
+			_pointBuyHelp = FindPart<Label>(content, "PointBuyHelpLabel");
+			_pointBuyAttributes = FindPart<GridContainer>(content, "PointBuyAttributes");
+			_originOption = FindPart<OptionButton>(content, "OriginOption");
+			_originBonusOption = FindPart<OptionButton>(content, "OriginBonusOption");
+			_traitsHeader = FindPart<Label>(content, "TraitsHeader");
+			_traitsList = FindPart<VBoxContainer>(content, "TraitsList");
+			_flawOption = FindPart<OptionButton>(content, "FlawOption");
+			_flawSummary = FindPart<Label>(content, "FlawSummaryLabel");
+			_skillsHeader = FindPart<Label>(content, "SkillsHeader");
+			_skillsList = FindPart<GridContainer>(content, "SkillsList");
+			_coreOption = FindPart<OptionButton>(content, "CoreOption");
+			_lairOption = FindPart<OptionButton>(content, "LairOption");
+			_errorLabel = FindPart<Label>(content, "ErrorLabel");
+			_createButton = FindPart<Button>(content, "CreateButton");
 
 			PopulateControls();
 			WireEvents();
 			SyncFromDraft();
+		}
+
+		private static T FindPart<T>(Node root, string name) where T : Node
+		{
+			Node? node = root.FindChild(name, recursive: true, owned: false);
+			return node as T ?? throw new InvalidOperationException($"Character creation scene is missing {typeof(T).Name} '{name}'.");
 		}
 
 		private void PopulateControls()
@@ -99,6 +122,15 @@ namespace PortalMonster.App
 			_originOption.Clear();
 			foreach (OriginDef origin in _origins)
 				_originOption.AddItem($"{origin.DisplayName} (+1 {origin.SkillBonusName})");
+
+			_coreOption.Clear();
+			foreach (string appearance in CoreAppearances)
+				_coreOption.AddItem(appearance);
+			_lairOption.Clear();
+			foreach (var (label, _) in LairOptions)
+				_lairOption.AddItem(label);
+			_coreOption.Select(0);
+			_lairOption.Select(0);
 
 			_originBonusOption.Clear();
 			foreach (MonsterAttribute attr in Enum.GetValues<MonsterAttribute>())
@@ -143,14 +175,19 @@ namespace PortalMonster.App
 			_flaws.AddRange(_creation.GetAvailableFlaws().OrderBy(f => f.DisplayName));
 			_flawOption.Clear();
 			foreach (FlawDef flaw in _flaws)
-				_flawOption.AddItem($"[{flaw.Category}] {flaw.DisplayName} — {flaw.EffectSummary}");
+				_flawOption.AddItem($"[{flaw.Category}] {flaw.DisplayName}");
 
 			foreach (Node child in _skillsList.GetChildren())
 				child.QueueFree();
 			_skillChecks.Clear();
 			foreach (string skill in CharacterCreationEngine.ValidSkills.OrderBy(s => s))
 			{
-				var box = new CheckBox { Text = skill };
+				var box = new CheckBox
+				{
+					Text = skill,
+					CustomMinimumSize = new Vector2(0, 52),
+					SizeFlagsHorizontal = Control.SizeFlags.ExpandFill
+				};
 				string captured = skill;
 				box.Toggled += _ =>
 				{
@@ -166,7 +203,11 @@ namespace PortalMonster.App
 			if (_origins.Count > 0)
 				ApplySelectedOrigin(0);
 			if (_flaws.Count > 0)
+			{
 				_creation.SelectFlaw(_flaws[0].FlawId);
+				UpdateFlawSummary(0);
+			}
+			UpdateCoreAndLairDraft();
 		}
 
 		private void WireEvents()
@@ -203,17 +244,20 @@ namespace PortalMonster.App
 			_flawOption.ItemSelected += index =>
 			{
 				if (index >= 0 && index < _flaws.Count)
+				{
+					UpdateFlawSummary((int)index);
 					_creation.SelectFlaw(_flaws[(int)index].FlawId);
+				}
 			};
 
-			_coreEdit.TextChanged += _ => _creation.SetCoreAndLair(_coreEdit.Text, _lairEdit.Text);
-			_lairEdit.TextChanged += _ => _creation.SetCoreAndLair(_coreEdit.Text, _lairEdit.Text);
+			_coreOption.ItemSelected += _ => UpdateCoreAndLairDraft();
+			_lairOption.ItemSelected += _ => UpdateCoreAndLairDraft();
 
 			_createButton.Pressed += () =>
 			{
 				_errorLabel.Text = string.Empty;
 				_creation.SetMonsterName(_nameEdit.Text);
-				_creation.SetCoreAndLair(_coreEdit.Text, _lairEdit.Text);
+				UpdateCoreAndLairDraft();
 				_creation.TryFinalizeCreation(out _, out _);
 			};
 
@@ -223,6 +267,14 @@ namespace PortalMonster.App
 				_errorLabel.Text = string.Empty;
 				Visible = false;
 			};
+		}
+
+		private void UpdateCoreAndLairDraft()
+		{
+			if (_coreOption.Selected < 0 || _coreOption.Selected >= CoreAppearances.Length ||
+				_lairOption.Selected < 0 || _lairOption.Selected >= LairOptions.Length)
+				return;
+			_creation.SetCoreAndLair(CoreAppearances[_coreOption.Selected], LairOptions[_lairOption.Selected].Description);
 		}
 
 		private void ApplySelectedOrigin(int index)
@@ -236,6 +288,12 @@ namespace PortalMonster.App
 				? (MonsterAttribute)_originBonusOption.Selected
 				: null;
 			_creation.SelectOrigin(origin.OriginId, bonusAttr);
+		}
+
+		private void UpdateFlawSummary(int index)
+		{
+			if (index >= 0 && index < _flaws.Count)
+				_flawSummary.Text = _flaws[index].EffectSummary;
 		}
 
 		private void BuildPointBuyInputs()
@@ -278,7 +336,7 @@ namespace PortalMonster.App
 		private void UpdateSpeciesSummary(MonsterFamilyDef fam)
 		{
 			_speciesSummary.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-			_speciesSummary.CustomMinimumSize = new Vector2(0, 350);
+			_speciesSummary.CustomMinimumSize = new Vector2(0, 210);
 			string defaultPath = WrapText(string.Join(" > ", fam.DefaultEvolutionPath), 38);
 			string variantPath = WrapText(string.Join(", ", fam.VariantEvolutions), 38);
 			string attack = WrapText(

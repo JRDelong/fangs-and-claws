@@ -1,0 +1,171 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Assets/Scripts/App/MainMenuController.cs" id="1_menu"]
+[ext_resource type="ShaderMaterial" path="res://Assets/UI/FantasyBackdropMaterial.tres" id="2_backdrop"]
+[ext_resource type="Texture2D" path="res://Assets/UI/monster_profile_placeholder.svg" id="3_monster_placeholder"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.035, 0.055, 0.048, 1)
+material = ExtResource("2_backdrop")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 30.0
+offset_right = -20.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Center" type="CenterContainer" parent="Margin"]
+layout_mode = 2
+
+[node name="MenuCard" type="PanelContainer" parent="Margin/Center"]
+custom_minimum_size = Vector2(620, 560)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SectionCard"
+
+[node name="MenuContent" type="VBoxContainer" parent="Margin/Center/MenuCard"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="SigilLabel" type="Label" parent="Margin/Center/MenuCard/MenuContent"]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.39, 1)
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 1
+text = "✦"
+
+[node name="TitleLabel" type="Label" parent="Margin/Center/MenuCard/MenuContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.39, 1)
+theme_override_font_sizes/font_size = 42
+horizontal_alignment = 1
+text = "FANGS & CLAWS"
+autowrap_mode = 2
+
+[node name="SubtitleLabel" type="Label" parent="Margin/Center/MenuCard/MenuContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.81, 0.68, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+text = "Awaken. Adapt. Claim your lair."
+autowrap_mode = 2
+
+[node name="ProfileButton" type="Button" parent="Margin/Center/MenuCard/MenuContent"]
+custom_minimum_size = Vector2(0, 116)
+layout_mode = 2
+text = ""
+
+[node name="ProfileContent" type="HBoxContainer" parent="Margin/Center/MenuCard/MenuContent/ProfileButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 10.0
+offset_right = -18.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="ProfileImage" type="TextureRect" parent="Margin/Center/MenuCard/MenuContent/ProfileButton/ProfileContent"]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+texture = ExtResource("3_monster_placeholder")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="ProfileText" type="VBoxContainer" parent="Margin/Center/MenuCard/MenuContent/ProfileButton/ProfileContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+alignment = 1
+mouse_filter = 2
+
+[node name="ProfileName" type="Label" parent="Margin/Center/MenuCard/MenuContent/ProfileButton/ProfileContent/ProfileText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.39, 1)
+theme_override_font_sizes/font_size = 23
+text = "No Monster Created"
+autowrap_mode = 2
+mouse_filter = 2
+
+[node name="ProfileStage" type="Label" parent="Margin/Center/MenuCard/MenuContent/ProfileButton/ProfileContent/ProfileText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.81, 0.68, 1)
+text = "Tap to open profile and settings"
+autowrap_mode = 2
+mouse_filter = 2
+
+[node name="Divider" type="HSeparator" parent="Margin/Center/MenuCard/MenuContent"]
+layout_mode = 2
+
+[node name="SaveStatusLabel" type="Label" parent="Margin/Center/MenuCard/MenuContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.83, 0.68, 1)
+horizontal_alignment = 1
+text = "Begin a new creature’s story"
+autowrap_mode = 2
+
+[node name="NewGameButton" type="Button" parent="Margin/Center/MenuCard/MenuContent"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+text = "Create a Monster"
+
+[node name="OptionsButton" type="Button" parent="Margin/Center/MenuCard/MenuContent"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "Options"
+
+[node name="GoogleSignInButton" type="Button" parent="Margin/Center/MenuCard/MenuContent"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "Sign in with Google"
+
+[node name="LoginStatusLabel" type="Label" parent="Margin/Center/MenuCard/MenuContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.81, 0.68, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+text = "Cloud saves: sign in with Google"
+autowrap_mode = 2
+
+[node name="FooterLabel" type="Label" parent="Margin/Center/MenuCard/MenuContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.57, 0.48, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+text = "A monster’s legend begins in the shadows."
+autowrap_mode = 2
+
+

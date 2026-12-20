@@ -8,6 +8,7 @@ namespace PortalMonster.Core
     public class EvolutionProgress
     {
         public int EvolutionPoints { get; set; }
+        public int TraitsPurchasedSinceCreation { get; set; } = -1;
         public string CurrentFormName { get; set; } = string.Empty;
         public string CurrentFormId { get; set; } = string.Empty;
         public string CurrentPathId { get; set; } = string.Empty;
@@ -69,6 +70,11 @@ namespace PortalMonster.Core
 
             if (progress.EvolutionPoints < targetForm.EpCost)
                 reasons.Add($"Need {targetForm.EpCost} EP (have {progress.EvolutionPoints}).");
+
+            int requiredPurchases = Math.Max(0, targetForm.RequiredStage);
+            int purchased = Math.Max(0, progress.TraitsPurchasedSinceCreation);
+            if (purchased < requiredPurchases)
+                reasons.Add($"Need {requiredPurchases} traits purchased after creation for Stage {targetForm.RequiredStage} (have {purchased}).");
 
             var tagCounts = CountEvolutionTags(monster);
             foreach (var req in targetForm.RequiredTagCounts)

@@ -1,0 +1,56 @@
+[
+  {
+    "hunterId": "aegis_one",
+    "name": "Aegis-One",
+    "nationId": "usa",
+    "transitTurnsDomestic": 0,
+    "transitTurnsLoanMin": 1,
+    "transitTurnsLoanMax": 3,
+    "recoveryTurnsOnDefeat": 6
+  },
+  {
+    "hunterId": "jade_sovereign",
+    "name": "Jade Sovereign",
+    "nationId": "china",
+    "transitTurnsDomestic": 0,
+    "transitTurnsLoanMin": 1,
+    "transitTurnsLoanMax": 3,
+    "recoveryTurnsOnDefeat": 6
+  },
+  {
+    "hunterId": "iron_saint",
+    "name": "Iron Saint",
+    "nationId": "france",
+    "transitTurnsDomestic": 0,
+    "transitTurnsLoanMin": 1,
+    "transitTurnsLoanMax": 3,
+    "recoveryTurnsOnDefeat": 6
+  },
+  {
+    "hunterId": "kurogane",
+    "name": "Kurogane",
+    "nationId": "japan",
+    "transitTurnsDomestic": 0,
+    "transitTurnsLoanMin": 1,
+    "transitTurnsLoanMax": 3,
+    "recoveryTurnsOnDefeat": 6
+  },
+  {
+    "hunterId": "solstice",
+    "name": "Solstice",
+    "nationId": "brazil",
+    "transitTurnsDomestic": 0,
+    "transitTurnsLoanMin": 1,
+    "transitTurnsLoanMax": 3,
+    "recoveryTurnsOnDefeat": 6
+  },
+  {
+    "hunterId": "ashoka",
+    "name": "Ashoka",
+    "nationId": "india",
+    "transitTurnsDomestic": 0,
+    "transitTurnsLoanMin": 1,
+    "transitTurnsLoanMax": 3,
+    "recoveryTurnsOnDefeat": 6
+  }
+]

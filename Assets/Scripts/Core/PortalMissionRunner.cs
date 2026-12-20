@@ -20,6 +20,10 @@ namespace PortalMonster.Core
     public class PortalMissionReport
     {
         public string MissionId { get; set; } = string.Empty;
+        public string NationId { get; set; } = string.Empty;
+        public string ThreatTierLabel { get; set; } = string.Empty;
+        public List<string> ResponsePool { get; set; } = new();
+        public SRankAvailabilityResolution? SRankAvailability { get; set; }
         public bool ExtractedCleanly { get; set; }
         public bool CoverBrokenAtAnyPoint { get; set; }
         public int EpEarned { get; set; }
@@ -82,7 +86,8 @@ namespace PortalMonster.Core
             PortalMissionDef mission,
             Func<int> rollDie,
             string? skillOverride = null,
-            CoverSceneState? sceneState = null)
+            CoverSceneState? sceneState = null,
+            int threatCoverPenalty = 0)
         {
             var report = new PortalMissionReport
             {
@@ -108,7 +113,8 @@ namespace PortalMonster.Core
                     currentSize,
                     observer,
                     mission.InPopulatedHumanZone,
-                    coverBroken);
+                    coverBroken,
+                    threatCoverPenalty);
 
                 bool skillEligible = family.MundaneCover.CoveredSkills
                     .Exists(s => string.Equals(s, skill, StringComparison.OrdinalIgnoreCase));
@@ -125,7 +131,8 @@ namespace PortalMonster.Core
                     roll,
                     observer,
                     mission.InPopulatedHumanZone,
-                    coverBroken);
+                    coverBroken,
+                    threatCoverPenalty);
 
                 report.Checks.Add(check);
 

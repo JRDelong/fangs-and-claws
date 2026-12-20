@@ -3,6 +3,7 @@
   "displayName": "Lesser Wisp",
   "speciesConcept": "A fragile newborn celestial being carrying concentrated life Essence and the potential to protect its allies.",
   "creatureType": "Celestial",
+  "preferredTerrains": [ "forest", "shore" ],
   "startingTraitCount": 3,
   "startingFlawCount": 1,
   "startingSkillCount": 5,

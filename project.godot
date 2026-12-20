@@ -25,9 +25,9 @@ window/size/viewport_width=720
 window/size/viewport_height=1280
 window/size/window_width_override=540
 window/size/window_height_override=960
-window/handheld/orientation=1
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/handheld/orientation=1
 
 [dotnet]
 
@@ -35,11 +35,12 @@ project/assembly_name="Fangs and Claws"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg", "res://addons/godotx_firebase/plugin.cfg")
 
 [gui]
 
 common/auto_focus_strategy=1
+theme/custom="res://Assets/UI/AppTheme.tres"
 theme/default_font_size=24
 
 [input_devices]
@@ -54,4 +55,5 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
 lights_and_shadows/multi_bounce_occlusion/enabled=true
