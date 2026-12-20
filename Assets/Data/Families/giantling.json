@@ -1,6 +1,7 @@
 {
   "familyId": "giantling",
   "displayName": "Giantling",
+  "speciesConcept": "A juvenile giant whose early strength and resilience hint at a future as a walking natural disaster.",
   "creatureType": "Giant",
   "startingTraitCount": 3,
   "startingFlawCount": 1,
@@ -50,5 +51,10 @@
     "Fire Giant",
     "Storm Giant",
     "World Titan"
-  ]
+  ],
+  "mundaneCover": {
+    "baseCoverTier": 3,
+    "coverLabel": "Human-like silhouette at Small size (about 5–6 feet); increasingly oversized at larger sizes",
+    "coveredSkills": []
+  }
 }

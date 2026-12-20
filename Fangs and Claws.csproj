@@ -7,16 +7,21 @@
   <ItemGroup>
     <Content Include="Assets\Data\Families\bone_whelp.json" />
     <Content Include="Assets\Data\Families\cave_lurker.json" />
-    <Content Include="Assets\Data\Families\dragon.json" />
     <Content Include="Assets\Data\Families\drake_hatchling.json" />
+    <Content Include="Assets\Data\Families\ember_sprite.json" />
     <Content Include="Assets\Data\Families\eye_spawn.json" />
     <Content Include="Assets\Data\Families\giantling.json" />
     <Content Include="Assets\Data\Families\goblin.json" />
     <Content Include="Assets\Data\Families\lesser_wisp.json" />
     <Content Include="Assets\Data\Families\rat_pup.json" />
+    <Content Include="Assets\Data\Families\scrap_golem.json" />
     <Content Include="Assets\Data\Families\slime.json" />
+    <Content Include="Assets\Data\Families\sporeling.json" />
+    <Content Include="Assets\Data\Families\thorn_sprite.json" />
+    <Content Include="Assets\Data\Families\imp.json" />
     <Content Include="Assets\Data\flaws.json" />
     <Content Include="Assets\Data\origins.json" />
+    <Content Include="Assets\Data\spell_tags.json" />
     <Content Include="Assets\Data\traits.json" />
   </ItemGroup>
   <ItemGroup>

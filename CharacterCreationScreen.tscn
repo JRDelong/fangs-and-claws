@@ -26,6 +26,7 @@ layout_mode = 2
 
 [node name="Content" type="VBoxContainer" parent="Margin/Scroll" unique_id=321356831]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="TitleLabel" type="Label" parent="Margin/Scroll/Content" unique_id=706872933]
 layout_mode = 2
@@ -39,14 +40,30 @@ text = "Monster name"
 layout_mode = 2
 
 [node name="SpeciesSummaryLabel" type="Label" parent="Margin/Scroll/Content" unique_id=1815959719]
+custom_minimum_size = Vector2(0, 400)
 layout_mode = 2
+autowrap_mode = 2
 
 [node name="PredatorArrayLabel" type="Label" parent="Margin/Scroll/Content" unique_id=533503954]
 layout_mode = 2
-text = "Step 2: Predator Array (4, 3, 3, 2, 2, 1)"
+text = "Step 2: Choose Predator Array or Point Buy"
+
+[node name="AttributeModeOption" type="OptionButton" parent="Margin/Scroll/Content"]
+layout_mode = 2
+
+[node name="PointBuyHelpLabel" type="Label" parent="Margin/Scroll/Content"]
+visible = false
+layout_mode = 2
+text = "Point Buy: allocate exactly 15 points. Each attribute must be 1–4 before bonuses. Final attributes cannot exceed 7."
+autowrap_mode = 2
 
 [node name="ArrayPresetOption" type="OptionButton" parent="Margin/Scroll/Content" unique_id=1302916002]
 layout_mode = 2
+
+[node name="PointBuyAttributes" type="GridContainer" parent="Margin/Scroll/Content"]
+visible = false
+layout_mode = 2
+columns = 2
 
 [node name="OriginOption" type="OptionButton" parent="Margin/Scroll/Content" unique_id=685520618]
 layout_mode = 2
@@ -61,13 +78,14 @@ text = "Step 5: Choose 3 Traits (0/3)"
 
 [node name="TraitsList" type="VBoxContainer" parent="Margin/Scroll/Content" unique_id=767833414]
 layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SkillsHeader" type="Label" parent="Margin/Scroll/Content" unique_id=394227971]
+layout_mode = 2
+text = "Step 7: Choose 5 Trained Skills (0/5)"
 
 [node name="FlawOption" type="OptionButton" parent="Margin/Scroll/Content" unique_id=1330995611]
 layout_mode = 2
-
-[node name="SkillHeader" type="Label" parent="Margin/Scroll/Content" unique_id=394227971]
-layout_mode = 2
-text = "Step 7: Choose 5 Trained Skills (0/5)"
 
 [node name="SkillsList" type="GridContainer" parent="Margin/Scroll/Content" unique_id=1996026811]
 layout_mode = 2

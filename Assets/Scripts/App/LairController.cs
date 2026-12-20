@@ -34,7 +34,8 @@ namespace PortalMonster.App
                 Evolution = new EvolutionProgress
                 {
                     EvolutionPoints = 0,
-                    CurrentFormName = family.DefaultEvolutionPath.FirstOrDefault() ?? family.DisplayName
+                    CurrentFormName = family.DefaultEvolutionPath.FirstOrDefault() ?? family.DisplayName,
+                    CurrentFormId = family.FamilyId
                 },
                 Lair = LairState.CreateStarter(family)
             };

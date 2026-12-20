@@ -15,6 +15,12 @@ namespace PortalMonster.Core
         [JsonPropertyName("familyId")]
         public string FamilyId { get; set; } = string.Empty;
 
+        [JsonPropertyName("pathId")]
+        public string PathId { get; set; } = string.Empty;
+
+        [JsonPropertyName("requiredPreviousFormId")]
+        public string RequiredPreviousFormId { get; set; } = string.Empty;
+
         [JsonPropertyName("isVariant")]
         public bool IsVariant { get; set; }
 
@@ -22,10 +28,10 @@ namespace PortalMonster.Core
         public int RequiredStage { get; set; } = 5;
 
         [JsonPropertyName("newThreatRank")]
-        public string NewThreatRank { get; set; } = "E";
+        public string NewThreatRank { get; set; } = string.Empty;
 
         [JsonPropertyName("newThreatBonus")]
-        public int NewThreatBonus { get; set; } = 1;
+        public int? NewThreatBonus { get; set; }
 
         [JsonPropertyName("newSize")]
         [JsonConverter(typeof(JsonStringEnumConverter))]
@@ -36,7 +42,7 @@ namespace PortalMonster.Core
         public ChassisType NewChassis { get; set; } = ChassisType.Heavy;
 
         [JsonPropertyName("epCost")]
-        public int EpCost { get; set; } = 10;
+        public int EpCost { get; set; }
 
         [JsonPropertyName("requiredTagCounts")]
         public Dictionary<string, int> RequiredTagCounts { get; set; } = new();

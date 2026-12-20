@@ -1,6 +1,7 @@
 {
   "familyId": "bone_whelp",
   "displayName": "Bone Whelp",
+  "speciesConcept": "An animated skeleton formed around lingering death Essence, with enough self-awareness to seek power and a life of its own.",
   "creatureType": "Undead",
   "startingTraitCount": 3,
   "startingFlawCount": 1,
@@ -50,5 +51,10 @@
     "Death Mage",
     "Crypt Tyrant",
     "Bone Colossus"
-  ]
+  ],
+  "mundaneCover": {
+    "baseCoverTier": 0,
+    "coverLabel": "Animated human skeleton; anatomy prop only if motionless",
+    "coveredSkills": []
+  }
 }

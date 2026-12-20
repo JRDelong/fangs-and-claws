@@ -1,0 +1,37 @@
+{
+  "familyId": "imp",
+  "displayName": "Imp",
+  "speciesConcept": "A small fiend that survives through guile, mobility, and opportunistic bargains before growing into a dangerous power broker.",
+  "creatureType": "Fiend",
+  "startingTraitCount": 3,
+  "startingFlawCount": 1,
+  "startingSkillCount": 5,
+  "maxStartingSkillRank": 2,
+  "chassis": "Light",
+  "size": "Small",
+  "groundSpeedFt": 25,
+  "alternateSpeedsFt": { "Fly": 30 },
+  "attributeShifts": { "mig": 0, "agi": 1, "vit": 0, "ins": 0, "ess": 0, "dom": 1 },
+  "senses": [ "Darkvision 60 ft" ],
+  "startingSkills": { "Guile": 1, "Intimidation": 1 },
+  "naturalAttack": {
+    "name": "Barbed Claws",
+    "damageCategory": "Light",
+    "targetDefense": "Guard",
+    "surgeEffect": ""
+  },
+  "speciesFeatures": [ "Gliding Wings", "Cunning" ],
+  "seedModule": {
+    "name": "Hidden Hoard",
+    "bonuses": { "Hoard": 2 },
+    "notes": "A concealed cache for bargains, trinkets, and stolen resources."
+  },
+  "defaultEvolutionPath": [
+    "Imp",
+    "Hellion",
+    "Fiendish Cutthroat",
+    "Greater Fiend",
+    "Pit Fiend"
+  ],
+  "variantEvolutions": [ "Pact Devil", "Flame Imp Lord", "Shadow Stalker" ]
+}

@@ -1,12 +1,16 @@
 // Scripts/Core/MonsterFamilyDef.cs
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.Json.Serialization;
 
 namespace PortalMonster.Core
 {
     public enum MonsterAttribute { MIG, AGI, VIT, INS, ESS, DOM }
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public enum ChassisType { Fragile, Light, Standard, Heavy, Titanic }
+
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public enum SizeCategory { Tiny, Small, Medium, Large, Huge }
 
     public class MundaneCoverProfile
@@ -89,6 +93,9 @@ namespace PortalMonster.Core
         [JsonPropertyName("displayName")]
         public string DisplayName { get; set; } = string.Empty;
 
+        [JsonPropertyName("speciesConcept")]
+        public string SpeciesConcept { get; set; } = string.Empty;
+
         [JsonPropertyName("creatureType")]
         public string CreatureType { get; set; } = string.Empty;
 
@@ -163,14 +170,56 @@ namespace PortalMonster.Core
                 error = "familyId is required.";
                 return false;
             }
-            if (DefaultEvolutionPath == null || DefaultEvolutionPath.Count == 0)
+            if (string.IsNullOrWhiteSpace(DisplayName) || string.IsNullOrWhiteSpace(CreatureType) ||
+                string.IsNullOrWhiteSpace(SpeciesConcept))
             {
-                error = $"Family '{FamilyId}': defaultEvolutionPath must contain at least the starting form.";
+                error = $"Family '{FamilyId}': displayName, creatureType, and speciesConcept are required.";
+                return false;
+            }
+            if (DefaultEvolutionPath == null || DefaultEvolutionPath.Count < 5 ||
+                !string.Equals(DefaultEvolutionPath[0], DisplayName, StringComparison.OrdinalIgnoreCase) ||
+                DefaultEvolutionPath.Any(string.IsNullOrWhiteSpace))
+            {
+                error = $"Family '{FamilyId}': the default evolution path must start with the species and include forms for Stages 5, 10, 15, and 20.";
+                return false;
+            }
+            if (VariantEvolutions == null || VariantEvolutions.Count < 3 ||
+                VariantEvolutions.Any(string.IsNullOrWhiteSpace))
+            {
+                error = $"Family '{FamilyId}': at least three named variant evolutions are required.";
                 return false;
             }
             if (StartingTraitCount != 3 || StartingFlawCount != 1)
             {
                 error = $"Family '{FamilyId}': creation rules require 3 starting traits and 1 flaw.";
+                return false;
+            }
+            if (StartingSkillCount != 5 || MaxStartingSkillRank != 2)
+            {
+                error = $"Family '{FamilyId}': beginning species must use five trained skills with a maximum starting rank of two.";
+                return false;
+            }
+            if (SpeciesFeatures == null || SpeciesFeatures.Count != 2)
+            {
+                error = $"Family '{FamilyId}': beginning species must define exactly two species features.";
+                return false;
+            }
+            if (StartingSkills == null || StartingSkills.Count != 2)
+            {
+                error = $"Family '{FamilyId}': beginning species must define exactly two starting skills.";
+                return false;
+            }
+            if (AttributeShifts == null ||
+                new[] { AttributeShifts.MIG, AttributeShifts.AGI, AttributeShifts.VIT,
+                    AttributeShifts.INS, AttributeShifts.ESS, AttributeShifts.DOM }.Count(value => value > 0) != 2)
+            {
+                error = $"Family '{FamilyId}': beginning species must grant exactly two attribute bonuses.";
+                return false;
+            }
+            if (NaturalAttack == null || string.IsNullOrWhiteSpace(NaturalAttack.Name) ||
+                SeedModule == null || string.IsNullOrWhiteSpace(SeedModule.Name))
+            {
+                error = $"Family '{FamilyId}': a natural attack and species seed module are required.";
                 return false;
             }
 

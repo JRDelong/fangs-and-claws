@@ -7,12 +7,24 @@
 [ext_resource type="Script" uid="uid://cgllvk3v7jcy1" path="res://Assets/Scripts/App/EvolutionTreeController.cs" id="5_4c57u"]
 [ext_resource type="Script" uid="uid://cwnxd2p8brj56" path="res://Assets/Scripts/App/GameHudBinder.cs" id="6_efxa6"]
 [ext_resource type="PackedScene" uid="uid://cu1jsslsar1f4" path="res://CharacterCreationScreen.tscn" id="7_272bh"]
+[ext_resource type="PackedScene" path="res://SpellBuilderPanel.tscn" id="8_spell_builder"]
 
 [node name="Main" type="Node" unique_id=1678145401]
-script = ExtResource("1_7mycd")
 
 [node name="MonsterRig" type="Node2D" parent="." unique_id=1657416585]
 script = ExtResource("2_272bh")
+
+[node name="BodySprite" type="Sprite2D" parent="MonsterRig" unique_id=1657416586]
+
+[node name="TailSocket" type="Marker2D" parent="MonsterRig" unique_id=1657416587]
+
+[node name="BackSocket" type="Marker2D" parent="MonsterRig" unique_id=1657416588]
+
+[node name="LimbSocket" type="Marker2D" parent="MonsterRig" unique_id=1657416589]
+
+[node name="HeadSocket" type="Marker2D" parent="MonsterRig" unique_id=1657416590]
+
+[node name="AuraSocket" type="Marker2D" parent="MonsterRig" unique_id=1657416591]
 
 [node name="LairController" type="Node" parent="." unique_id=1921219953]
 script = ExtResource("3_5vw27")
@@ -33,19 +45,28 @@ LairControllerPath = NodePath("../LairController")
 
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=2112325016]
 
+[node name="SpellBuilderPanel" parent="HudLayer" instance=ExtResource("8_spell_builder")]
+
 [node name="GameHud" type="Control" parent="HudLayer" unique_id=1824746122]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 25.0
-offset_top = 30.0
-offset_right = 65.0
-offset_bottom = 70.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("6_efxa6")
 
 [node name="TestControls" type="VBoxContainer" parent="HudLayer/GameHud" unique_id=1430590761]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="CreateRatPupButton" type="Button" parent="HudLayer/GameHud/TestControls" unique_id=1335113109]
 layout_mode = 2
@@ -59,13 +80,17 @@ text = "Run Alley Mission"
 layout_mode = 2
 text = "Buy Claws (3 EP)"
 
-[node name="StatusLabel" type="Label" parent="HudLayer/GameHud" unique_id=461086097]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="OpenSpellBuilderButton" type="Button" parent="HudLayer/GameHud/TestControls"]
+layout_mode = 2
+text = "Create Spell"
+
+[node name="StatusLabel" type="Label" parent="HudLayer/GameHud/TestControls" unique_id=461086097]
+layout_mode = 2
+autowrap_mode = 2
 
 [node name="Control" parent="HudLayer" unique_id=453686911 instance=ExtResource("7_272bh")]
 
 [connection signal="pressed" from="HudLayer/GameHud/TestControls/CreateRatPupButton" to="HudLayer/GameHud" method="OnQuickCreateRatPupPressed"]
 [connection signal="pressed" from="HudLayer/GameHud/TestControls/RunAlleyButton" to="HudLayer/GameHud" method="OnRunAlleyMissionPressed"]
 [connection signal="pressed" from="HudLayer/GameHud/TestControls/BuyClawsButton" to="HudLayer/GameHud" method="OnBuyClawsTraitPressed"]
+[connection signal="pressed" from="HudLayer/GameHud/TestControls/OpenSpellBuilderButton" to="HudLayer/GameHud" method="OnOpenSpellBuilderPressed"]

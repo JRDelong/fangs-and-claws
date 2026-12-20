@@ -1,0 +1,50 @@
+{
+  "Effect": {
+    "displayName": "Effect",
+    "tags": ["Damage", "Heal", "Harm", "Protect", "Enhance", "Weaken", "Control", "Move", "Create", "Destroy", "Transform", "Reveal", "Communicate", "Sense", "Manipulate", "Summon", "Bind", "Teleport", "Dispel"]
+  },
+  "DamageType": {
+    "displayName": "Damage Type",
+    "tags": ["Physical", "Fire", "Cold", "Lightning", "Acid", "Poison", "Psychic", "Radiant", "Shadow", "Arcane", "Necrotic", "Sonic"]
+  },
+  "Target": {
+    "displayName": "Target",
+    "tags": ["Self", "Creature", "Object", "Point", "Area", "Line", "Cone", "Burst", "Multiple", "Allies", "Enemies", "Environment", "Summon"]
+  },
+  "Range": {
+    "displayName": "Range",
+    "tags": ["Touch", "Near", "Far", "Sight", "Extreme", "Anywhere"]
+  },
+  "Duration": {
+    "displayName": "Duration",
+    "tags": ["Instant", "Round", "Scene", "Minutes", "Hours", "Day", "Permanent", "Concentration", "Triggered"]
+  },
+  "Delivery": {
+    "displayName": "Delivery",
+    "tags": ["Projectile", "Beam", "Blast", "Touch", "Aura", "Trap", "Field", "Weapon", "Body", "Remote", "Thrown", "Emanation"]
+  },
+  "Condition": {
+    "displayName": "Condition",
+    "tags": ["Stunned", "Slowed", "Immobilized", "Blinded", "Deafened", "Silenced", "Frightened", "Charmed", "Confused", "Asleep", "Poisoned", "Burning", "Frozen", "Bleeding", "Marked", "Bound", "Invisible", "Exposed", "Weakened", "Empowered"]
+  },
+  "Modification": {
+    "displayName": "Modification",
+    "tags": ["Potent", "Extended", "Wide", "Precise", "Persistent", "Delayed", "Quick", "Silent", "Subtle", "Selective", "Chain", "Split", "Intensify", "Distant", "Reactive", "Repeat", "Lingering"]
+  },
+  "Information": {
+    "displayName": "Sense & Information",
+    "tags": ["Detect", "Locate", "Identify", "Read", "Track", "See Through", "See Hidden", "Sense Magic", "Sense Life", "Sense Death", "Sense Emotion", "Sense Mind", "Sense Time"]
+  },
+  "Transformation": {
+    "displayName": "Transformation",
+    "tags": ["Alter Form", "Grow", "Shrink", "Adapt", "Mutate", "Bestial", "Spectral", "Elemental", "Mimic", "Phase", "Regenerate", "Evolve"]
+  },
+  "Creation": {
+    "displayName": "Summoning & Creation",
+    "tags": ["Minion", "Beast", "Spirit", "Construct", "Elemental", "Object", "Weapon", "Wall", "Terrain", "Hazard", "Decoy", "Portal"]
+  },
+  "Behavior": {
+    "displayName": "Spell Behavior",
+    "tags": ["Seeking", "Returning", "Growing", "Shrinking", "Moving", "Following", "Stationary", "Conditional", "Linked", "Reflective", "Absorbing", "Devouring", "Explosive", "Recursive"]
+  }
+}

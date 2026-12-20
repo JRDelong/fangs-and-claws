@@ -1,6 +1,7 @@
 {
   "familyId": "slime",
   "displayName": "Slime",
+  "speciesConcept": "A simple ooze that can grow from an overlooked pest into a terrifying predator by consuming and adapting.",
   "creatureType": "Ooze",
   "startingTraitCount": 3,
   "startingFlawCount": 1,
@@ -50,5 +51,10 @@
     "Mimic Sovereign",
     "Flesh Ooze",
     "Core Eater"
-  ]
+  ],
+  "mundaneCover": {
+    "baseCoverTier": 3,
+    "coverLabel": "Chemical spill, grease puddle, or wet trash bag",
+    "coveredSkills": [ "Prowl", "Guile" ]
+  }
 }

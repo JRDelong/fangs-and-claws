@@ -429,6 +429,9 @@ FodyWeavers.xsd
 .godot/
 *.translation
 
+# Godot AI plugin files
+addons/godot_ai/
+
 # C# / .NET build output
 bin/
 obj/

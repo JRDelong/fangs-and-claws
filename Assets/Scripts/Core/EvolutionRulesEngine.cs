@@ -9,6 +9,8 @@ namespace PortalMonster.Core
     {
         public int EvolutionPoints { get; set; }
         public string CurrentFormName { get; set; } = string.Empty;
+        public string CurrentFormId { get; set; } = string.Empty;
+        public string CurrentPathId { get; set; } = string.Empty;
         public Dictionary<string, int> Materials { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     }
 
@@ -55,6 +57,15 @@ namespace PortalMonster.Core
 
             if (monster.EvolutionStage >= targetForm.RequiredStage)
                 reasons.Add($"Already at Evolution Stage {monster.EvolutionStage}.");
+
+            string currentFormId = string.IsNullOrWhiteSpace(progress.CurrentFormId)
+                ? monster.FamilyId
+                : progress.CurrentFormId;
+            if (!string.IsNullOrWhiteSpace(targetForm.RequiredPreviousFormId) &&
+                !string.Equals(currentFormId, targetForm.RequiredPreviousFormId, StringComparison.OrdinalIgnoreCase))
+            {
+                reasons.Add($"This evolution follows '{targetForm.RequiredPreviousFormId}', but the current form is '{currentFormId}'.");
+            }
 
             if (progress.EvolutionPoints < targetForm.EpCost)
                 reasons.Add($"Need {targetForm.EpCost} EP (have {progress.EvolutionPoints}).");
@@ -106,10 +117,14 @@ namespace PortalMonster.Core
                 progress.Materials[mat.Key] -= mat.Value;
 
             monster.EvolutionStage = targetForm.RequiredStage;
-            monster.ThreatRank = targetForm.NewThreatRank;
-            monster.ThreatBonus = targetForm.NewThreatBonus;
+            if (!string.IsNullOrWhiteSpace(targetForm.NewThreatRank))
+                monster.ThreatRank = targetForm.NewThreatRank;
+            if (targetForm.NewThreatBonus.HasValue)
+                monster.ThreatBonus = targetForm.NewThreatBonus.Value;
             monster.FinalAttributes += targetForm.AttributeGains;
             progress.CurrentFormName = targetForm.DisplayName;
+            progress.CurrentFormId = targetForm.FormId;
+            progress.CurrentPathId = targetForm.PathId;
 
             if (targetForm.ClearsFlawIds.Contains(monster.FlawId, StringComparer.OrdinalIgnoreCase))
                 monster.FlawId = string.Empty;

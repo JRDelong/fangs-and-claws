@@ -1,6 +1,7 @@
 {
   "familyId": "drake_hatchling",
   "displayName": "Drake Hatchling",
+  "speciesConcept": "A young dragon descendant with predatory instincts and the potential to become an apex predator.",
   "creatureType": "Dragon",
   "startingTraitCount": 3,
   "startingFlawCount": 1,
@@ -42,5 +43,10 @@
     "Ancient Drake",
     "Dragon Tyrant"
   ],
-  "variantEvolutions": [ "Storm Dragon", "Bone Dragon", "Void Dragon" ]
+  "variantEvolutions": [ "Storm Dragon", "Bone Dragon", "Void Dragon" ],
+  "mundaneCover": {
+    "baseCoverTier": 2,
+    "coverLabel": "Escaped exotic lizard or animatronic prop",
+    "coveredSkills": [ "Prowl" ]
+  }
 }

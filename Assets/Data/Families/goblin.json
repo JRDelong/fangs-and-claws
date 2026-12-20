@@ -1,6 +1,7 @@
 {
   "familyId": "goblin",
   "displayName": "Goblin",
+  "speciesConcept": "An adaptable humanoid that survives through tools, cunning, beasts, and the strength of its tribe.",
   "creatureType": "Humanoid",
   "startingTraitCount": 3,
   "startingFlawCount": 1,
@@ -51,5 +52,10 @@
     "Goblin Lich",
     "Goblin Dragonrider",
     "Goblin Hive Tyrant"
-  ]
+  ],
+  "mundaneCover": {
+    "baseCoverTier": 3,
+    "coverLabel": "Hooded child or small person in bulky gear",
+    "coveredSkills": [ "Prowl", "Guile" ]
+  }
 }

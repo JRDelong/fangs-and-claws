@@ -81,7 +81,8 @@ namespace PortalMonster.Core
             SizeCategory currentSize,
             PortalMissionDef mission,
             Func<int> rollDie,
-            string? skillOverride = null)
+            string? skillOverride = null,
+            CoverSceneState? sceneState = null)
         {
             var report = new PortalMissionReport
             {
@@ -92,18 +93,22 @@ namespace PortalMonster.Core
                 ? mission.DefaultSkill
                 : skillOverride;
 
-            bool coverBroken = false;
+            if (!mission.InPopulatedHumanZone)
+                sceneState?.BreakCover(CoverBreakTrigger.LeavingPopulatedHumanZone);
+
+            bool coverBroken = sceneState?.IsBroken ?? false;
             int alertsTriggered = 0;
 
             foreach (ObserverKind kind in mission.Observers)
             {
                 ObserverProfile observer = InfiltrationResolver.CreateDefaultObserver(kind);
-                CoverEvaluation preview = MundaneCoverResolver.Evaluate(
+                CoverEvaluation preview = InfiltrationResolver.EvaluateObserverCover(
                     monster,
                     family,
                     currentSize,
+                    observer,
                     mission.InPopulatedHumanZone,
-                    coverBroken || observer.BypassesMundaneCover);
+                    coverBroken);
 
                 bool skillEligible = family.MundaneCover.CoveredSkills
                     .Exists(s => string.Equals(s, skill, StringComparison.OrdinalIgnoreCase));
@@ -127,6 +132,7 @@ namespace PortalMonster.Core
                 if (check.CoverBroken)
                 {
                     coverBroken = true;
+                    sceneState?.BreakCover(CoverBreakTrigger.AlertTriggered);
                     alertsTriggered++;
                 }
 

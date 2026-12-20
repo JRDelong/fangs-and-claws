@@ -1,0 +1,37 @@
+{
+  "familyId": "ember_sprite",
+  "displayName": "Ember Sprite",
+  "speciesConcept": "A tiny elemental spark that drifts through the world, growing brighter as it gathers Essence and survives danger.",
+  "creatureType": "Elemental",
+  "startingTraitCount": 3,
+  "startingFlawCount": 1,
+  "startingSkillCount": 5,
+  "maxStartingSkillRank": 2,
+  "chassis": "Fragile",
+  "size": "Tiny",
+  "groundSpeedFt": 20,
+  "alternateSpeedsFt": { "Fly": 30 },
+  "attributeShifts": { "mig": 0, "agi": 1, "vit": 0, "ins": 0, "ess": 1, "dom": 0 },
+  "senses": [ "Darkvision 30 ft", "Heat Sense 30 ft" ],
+  "startingSkills": { "Arcana": 1, "Traverse": 1 },
+  "naturalAttack": {
+    "name": "Cinder Touch",
+    "damageCategory": "Light",
+    "targetDefense": "Ward",
+    "surgeEffect": ""
+  },
+  "speciesFeatures": [ "Hover", "Heat Body" ],
+  "seedModule": {
+    "name": "Ember Vent",
+    "bonuses": { "Ward": 1, "Hoard": 1 },
+    "notes": "A warm hollow that shelters small creatures and stores Essence."
+  },
+  "defaultEvolutionPath": [
+    "Ember Sprite",
+    "Flame Wisp",
+    "Cinder Spirit",
+    "Ember Elemental",
+    "Phoenix Regent"
+  ],
+  "variantEvolutions": [ "Frost Spark", "Storm Sprite", "Wildfire Sovereign" ]
+}

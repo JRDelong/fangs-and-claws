@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using Godot;
 using PortalMonster.Core;
 
@@ -25,6 +26,10 @@ namespace PortalMonster.App
 		private OptionButton _speciesOption = null!;
 		private Label _speciesSummary = null!;
 		private OptionButton _arrayPresetOption = null!;
+		private OptionButton _attributeModeOption = null!;
+		private Label _pointBuyHelp = null!;
+		private GridContainer _pointBuyAttributes = null!;
+		private readonly Dictionary<MonsterAttribute, SpinBox> _attributeInputs = new();
 		private OptionButton _originOption = null!;
 		private OptionButton _originBonusOption = null!;
 		private Label _traitsHeader = null!;
@@ -52,6 +57,9 @@ namespace PortalMonster.App
 			_speciesOption = content.GetNode<OptionButton>("SpeciesOption");
 			_speciesSummary = content.GetNode<Label>("SpeciesSummaryLabel");
 			_arrayPresetOption = content.GetNode<OptionButton>("ArrayPresetOption");
+			_attributeModeOption = content.GetNode<OptionButton>("AttributeModeOption");
+			_pointBuyHelp = content.GetNode<Label>("PointBuyHelpLabel");
+			_pointBuyAttributes = content.GetNode<GridContainer>("PointBuyAttributes");
 			_originOption = content.GetNode<OptionButton>("OriginOption");
 			_originBonusOption = content.GetNode<OptionButton>("OriginBonusOption");
 			_traitsHeader = content.GetNode<Label>("TraitsHeader");
@@ -81,6 +89,11 @@ namespace PortalMonster.App
 			foreach (var preset in ArrayPresets)
 				_arrayPresetOption.AddItem(preset.Label);
 
+			_attributeModeOption.Clear();
+			_attributeModeOption.AddItem("Predator Array (4, 3, 3, 2, 2, 1)");
+			_attributeModeOption.AddItem("Point Buy (15 points)");
+			BuildPointBuyInputs();
+
 			_origins.Clear();
 			_origins.AddRange(_creation.GetAvailableOrigins().OrderBy(o => o.DisplayName));
 			_originOption.Clear();
@@ -98,10 +111,21 @@ namespace PortalMonster.App
 						 .OrderBy(t => t.Category)
 						 .ThenBy(t => t.DisplayName))
 			{
+				var row = new HBoxContainer
+				{
+					SizeFlagsHorizontal = Control.SizeFlags.ExpandFill
+				};
 				var box = new CheckBox
 				{
-					Text = $"[{trait.Category}] {trait.DisplayName} — {trait.EffectSummary}",
-					AutowrapMode = TextServer.AutowrapMode.WordSmart
+					Text = trait.DisplayName,
+					CustomMinimumSize = new Vector2(190, 56)
+				};
+				var details = new Label
+				{
+					Text = WrapText($"{trait.Category} — {trait.EffectSummary}", 38),
+					AutowrapMode = TextServer.AutowrapMode.WordSmart,
+					SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+					CustomMinimumSize = new Vector2(0, 84)
 				};
 				string id = trait.TraitId;
 				box.Toggled += _ =>
@@ -109,7 +133,9 @@ namespace PortalMonster.App
 					_creation.ToggleTrait(id);
 					SyncFromDraft();
 				};
-				_traitsList.AddChild(box);
+				row.AddChild(box);
+				row.AddChild(details);
+				_traitsList.AddChild(row);
 				_traitChecks[id] = box;
 			}
 
@@ -162,6 +188,15 @@ namespace PortalMonster.App
 				_creation.SetPredatorArray(v[0], v[1], v[2], v[3], v[4], v[5]);
 			};
 
+			_attributeModeOption.ItemSelected += index =>
+			{
+				bool pointBuy = index == 1;
+				_arrayPresetOption.Visible = !pointBuy;
+				_pointBuyHelp.Visible = pointBuy;
+				_pointBuyAttributes.Visible = pointBuy;
+				ApplyAttributeAllocation(pointBuy);
+			};
+
 			_originOption.ItemSelected += index => ApplySelectedOrigin((int)index);
 			_originBonusOption.ItemSelected += _ => ApplySelectedOrigin(_originOption.Selected);
 
@@ -203,12 +238,82 @@ namespace PortalMonster.App
 			_creation.SelectOrigin(origin.OriginId, bonusAttr);
 		}
 
+		private void BuildPointBuyInputs()
+		{
+			_attributeInputs.Clear();
+			foreach (MonsterAttribute attribute in Enum.GetValues<MonsterAttribute>())
+			{
+				_pointBuyAttributes.AddChild(new Label { Text = attribute.ToString() });
+				var input = new SpinBox
+				{
+					MinValue = 1,
+					MaxValue = 4,
+					Step = 1,
+					Rounded = true,
+					Value = attribute switch
+					{
+						MonsterAttribute.MIG => 4,
+						MonsterAttribute.AGI => 3,
+						MonsterAttribute.VIT => 3,
+						MonsterAttribute.INS => 2,
+						MonsterAttribute.ESS => 2,
+						_ => 1
+					}
+				};
+				input.ValueChanged += _ => ApplyAttributeAllocation(true);
+				_pointBuyAttributes.AddChild(input);
+				_attributeInputs[attribute] = input;
+			}
+		}
+
+		private void ApplyAttributeAllocation(bool pointBuy)
+		{
+			int Value(MonsterAttribute attribute) => (int)_attributeInputs[attribute].Value;
+			_creation.SetAttributeAllocation(pointBuy,
+				Value(MonsterAttribute.MIG), Value(MonsterAttribute.AGI),
+				Value(MonsterAttribute.VIT), Value(MonsterAttribute.INS),
+				Value(MonsterAttribute.ESS), Value(MonsterAttribute.DOM));
+		}
+
 		private void UpdateSpeciesSummary(MonsterFamilyDef fam)
 		{
+			_speciesSummary.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+			_speciesSummary.CustomMinimumSize = new Vector2(0, 350);
+			string defaultPath = WrapText(string.Join(" > ", fam.DefaultEvolutionPath), 38);
+			string variantPath = WrapText(string.Join(", ", fam.VariantEvolutions), 38);
+			string attack = WrapText(
+				$"Attack: {fam.NaturalAttack.Name} ({fam.NaturalAttack.DamageCategory} vs {fam.NaturalAttack.TargetDefense})",
+				38);
 			_speciesSummary.Text =
+				$"{WrapText(fam.SpeciesConcept, 38)}\n" +
 				$"Chassis: {fam.Chassis} | Size: {fam.Size} | Speed: {fam.GroundSpeedFt} ft\n" +
-				$"Attack: {fam.NaturalAttack.Name} ({fam.NaturalAttack.DamageCategory} vs {fam.NaturalAttack.TargetDefense})\n" +
-				$"Seed Module: {fam.SeedModule.Name} | Cover Tier: {fam.MundaneCover.BaseCoverTier}";
+				$"{attack}\n" +
+				$"Seed Module: {fam.SeedModule.Name} | Cover Tier: {fam.MundaneCover.BaseCoverTier}\n" +
+				$"Evolution: {defaultPath}\n" +
+				$"Alternate forms: {variantPath}";
+		}
+
+		private static string WrapText(string value, int maxCharacters)
+		{
+			var result = new StringBuilder();
+			int lineLength = 0;
+			foreach (string word in value.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+			{
+				if (lineLength > 0 && lineLength + word.Length + 1 > maxCharacters)
+				{
+					result.Append('\n');
+					lineLength = 0;
+				}
+				else if (lineLength > 0)
+				{
+					result.Append(' ');
+					lineLength++;
+				}
+
+				result.Append(word);
+				lineLength += word.Length;
+			}
+			return result.ToString();
 		}
 
 		private void SyncFromDraft()

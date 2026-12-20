@@ -9,6 +9,8 @@ namespace PortalMonster.App
 {
     public static class GameDataLoader
     {
+        public const string DataRoot = "res://Assets/Data";
+
         private static readonly JsonSerializerOptions JsonOptions = new()
         {
             PropertyNameCaseInsensitive = true
@@ -17,13 +19,16 @@ namespace PortalMonster.App
         public static CharacterCreationEngine CreateEngineFromRes(
             Dictionary<ChassisType, int>? chassisBonuses = null)
         {
-            var families = LoadFamilies("res://Data/Families");
-            var origins = LoadList<OriginDef>("res://Data/origins.json");
-            var traits = LoadList<TraitDef>("res://Data/traits.json");
-            var flaws = LoadList<FlawDef>("res://Data/flaws.json");
+            var families = LoadFamilies($"{DataRoot}/Families");
+            var origins = LoadList<OriginDef>($"{DataRoot}/origins.json");
+            var traits = LoadList<TraitDef>($"{DataRoot}/traits.json");
+            var flaws = LoadList<FlawDef>($"{DataRoot}/flaws.json");
 
             return new CharacterCreationEngine(families, origins, traits, flaws, chassisBonuses);
         }
+
+        public static Dictionary<string, SpellTagGroup> LoadSpellTagGroups() =>
+            LoadDictionary<SpellTagGroup>($"{DataRoot}/spell_tags.json");
 
         public static List<MonsterFamilyDef> LoadFamilies(string folderPath)
         {
@@ -61,6 +66,13 @@ namespace PortalMonster.App
             string json = ReadResText(filePath);
             return JsonSerializer.Deserialize<List<T>>(json, JsonOptions)
                 ?? throw new InvalidOperationException($"Failed to deserialize list from {filePath}");
+        }
+
+        private static Dictionary<string, T> LoadDictionary<T>(string filePath)
+        {
+            string json = ReadResText(filePath);
+            return JsonSerializer.Deserialize<Dictionary<string, T>>(json, JsonOptions)
+                ?? throw new InvalidOperationException($"Failed to deserialize dictionary from {filePath}");
         }
 
         private static string ReadResText(string filePath)

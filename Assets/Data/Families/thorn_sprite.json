@@ -1,0 +1,37 @@
+{
+  "familyId": "thorn_sprite",
+  "displayName": "Thorn Sprite",
+  "speciesConcept": "A small fey predator that hides among roots and briars, then uses quick movement and hooked growths to defend its territory.",
+  "creatureType": "Fey",
+  "startingTraitCount": 3,
+  "startingFlawCount": 1,
+  "startingSkillCount": 5,
+  "maxStartingSkillRank": 2,
+  "chassis": "Light",
+  "size": "Small",
+  "groundSpeedFt": 25,
+  "alternateSpeedsFt": { "Climb": 25 },
+  "attributeShifts": { "mig": 0, "agi": 1, "vit": 0, "ins": 1, "ess": 0, "dom": 0 },
+  "senses": [ "Low-Light Vision", "Scent" ],
+  "startingSkills": { "Prowl": 1, "Hunt": 1 },
+  "naturalAttack": {
+    "name": "Thorn Jab",
+    "damageCategory": "Light",
+    "targetDefense": "Guard",
+    "surgeEffect": ""
+  },
+  "speciesFeatures": [ "Thorned Body", "Wall Clinger" ],
+  "seedModule": {
+    "name": "Briar Nest",
+    "bonuses": { "Shelter": 1, "Brood": 1 },
+    "notes": "A concealed nest woven through roots and thorny growth."
+  },
+  "defaultEvolutionPath": [
+    "Thorn Sprite",
+    "Briarling",
+    "Thorn Guardian",
+    "Briar Stalker",
+    "Forest Sovereign"
+  ],
+  "variantEvolutions": [ "Bloom Witch", "Briar Assassin", "Green Tyrant" ]
+}

@@ -67,16 +67,16 @@ namespace PortalMonster.App
             _traits.Clear();
             _flaws.Clear();
 
-            foreach (MonsterFamilyDef fam in GameDataLoader.LoadFamilies("res://Data/Families"))
+            foreach (MonsterFamilyDef fam in GameDataLoader.LoadFamilies($"{GameDataLoader.DataRoot}/Families"))
                 _families[fam.FamilyId] = fam;
 
-            foreach (OriginDef origin in LoadJsonList<OriginDef>("res://Data/origins.json"))
+            foreach (OriginDef origin in LoadJsonList<OriginDef>($"{GameDataLoader.DataRoot}/origins.json"))
                 _origins[origin.OriginId] = origin;
 
-            foreach (TraitDef trait in LoadJsonList<TraitDef>("res://Data/traits.json"))
+            foreach (TraitDef trait in LoadJsonList<TraitDef>($"{GameDataLoader.DataRoot}/traits.json"))
                 _traits[trait.TraitId] = trait;
 
-            foreach (FlawDef flaw in LoadJsonList<FlawDef>("res://Data/flaws.json"))
+            foreach (FlawDef flaw in LoadJsonList<FlawDef>($"{GameDataLoader.DataRoot}/flaws.json"))
                 _flaws[flaw.FlawId] = flaw;
 
             _engine = new CharacterCreationEngine(
@@ -121,6 +121,16 @@ namespace PortalMonster.App
                 INS = ins,
                 ESS = ess,
                 DOM = dom
+            };
+            EmitSignal(SignalName.DraftChanged);
+        }
+
+        public void SetAttributeAllocation(bool usePointBuy, int mig, int agi, int vit, int ins, int ess, int dom)
+        {
+            Draft.UsePointBuy = usePointBuy;
+            Draft.BasePredatorArray = new AttributeBlock
+            {
+                MIG = mig, AGI = agi, VIT = vit, INS = ins, ESS = ess, DOM = dom
             };
             EmitSignal(SignalName.DraftChanged);
         }

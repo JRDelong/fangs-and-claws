@@ -11,6 +11,7 @@ namespace PortalMonster.Core
         public string Name { get; set; } = string.Empty;
         public string FamilyId { get; set; } = string.Empty;                  // Step 1
         public AttributeBlock BasePredatorArray { get; set; } = new();        // Step 2: 4,3,3,2,2,1
+        public bool UsePointBuy { get; set; }
         public string OriginId { get; set; } = string.Empty;                  // Step 4
         public MonsterAttribute? OriginBonusAttribute { get; set; }           // Optional (Ancient Bloodline)
         public List<string> TraitIds { get; set; } = new();                   // Step 5: 3 Traits
@@ -53,6 +54,7 @@ namespace PortalMonster.Core
         public string LairDescription { get; set; } = string.Empty;
         public string SeedModuleName { get; set; } = string.Empty;
         public int UnusedLairModuleSlots { get; set; } = 2;
+        public List<SpellDefinition> Spells { get; set; } = new();
         public DerivedStatistics Stats { get; set; } = new();
     }
 
@@ -110,7 +112,7 @@ namespace PortalMonster.Core
                 return false;
             }
 
-            // Step 2: Predator Array (4, 3, 3, 2, 2, 1)
+            // Step 2: Predator Array or point buy (same 15-point budget).
             int[] assigned =
             {
                 req.BasePredatorArray.MIG,
@@ -120,11 +122,21 @@ namespace PortalMonster.Core
                 req.BasePredatorArray.ESS,
                 req.BasePredatorArray.DOM
             };
-            Array.Sort(assigned);
-            int[] expected = (int[])MonsterFamilyDef.PredatorArray.Clone();
-            Array.Sort(expected);
-            if (!assigned.SequenceEqual(expected))
-                errors.Add("Step 2: Base attributes must assign the exact Predator Array (4, 3, 3, 2, 2, 1).");
+            if (req.UsePointBuy)
+            {
+                if (assigned.Any(value => value < 1 || value > 4))
+                    errors.Add("Step 2: Point-buy attributes must each be between 1 and 4 before bonuses.");
+                if (assigned.Sum() != 15)
+                    errors.Add("Step 2: Point-buy attributes must total exactly 15 points.");
+            }
+            else
+            {
+                Array.Sort(assigned);
+                int[] expected = (int[])MonsterFamilyDef.PredatorArray.Clone();
+                Array.Sort(expected);
+                if (!assigned.SequenceEqual(expected))
+                    errors.Add("Step 2: Base attributes must assign the exact Predator Array (4, 3, 3, 2, 2, 1).");
+            }
 
             // Step 3: Species attribute shifts
             AttributeBlock attrs = req.BasePredatorArray + family.AttributeShifts;
@@ -204,6 +216,13 @@ namespace PortalMonster.Core
                 errors.Add("Step 9: Core appearance description is required.");
 
             if (errors.Count > 0 || origin == null || flaw == null)
+                return false;
+
+            foreach (MonsterAttribute attribute in Enum.GetValues<MonsterAttribute>())
+                if (attrs.Get(attribute) > 7)
+                    errors.Add($"Step 2/4: {attribute} cannot exceed 7 at character creation after species and origin bonuses.");
+
+            if (errors.Count > 0)
                 return false;
 
             const int threatBonus = 0; // Threat Rank F

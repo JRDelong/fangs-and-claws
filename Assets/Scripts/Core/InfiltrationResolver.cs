@@ -31,6 +31,35 @@ namespace PortalMonster.Core
 
     public static class InfiltrationResolver
     {
+        public static CoverEvaluation EvaluateObserverCover(
+            CreatedMonster monster,
+            MonsterFamilyDef family,
+            SizeCategory currentSize,
+            ObserverProfile observer,
+            bool inPopulatedHumanZone,
+            bool coverBrokenThisScene)
+        {
+            bool effectiveBroken = coverBrokenThisScene || observer.BypassesMundaneCover;
+            CoverEvaluation cover = MundaneCoverResolver.Evaluate(
+                monster, family, currentSize, inPopulatedHumanZone, effectiveBroken);
+
+            if (!effectiveBroken && observer.CoverTierPenalty > 0)
+            {
+                int adjustedTier = Math.Clamp(cover.EffectiveTier - observer.CoverTierPenalty, 0, 3);
+                cover.EffectiveTier = adjustedTier;
+                cover.SkillBonus = adjustedTier;
+                cover.GrantsEdge = adjustedTier >= 3;
+                cover.InitialAwareness = adjustedTier switch
+                {
+                    >= 2 => HostileAwareness.Overlooked,
+                    1 => HostileAwareness.Curious,
+                    _ => HostileAwareness.Alerted
+                };
+            }
+
+            return cover;
+        }
+
         public static ObserverProfile CreateDefaultObserver(ObserverKind kind) => kind switch
         {
             ObserverKind.Civilian => new ObserverProfile
@@ -74,27 +103,8 @@ namespace PortalMonster.Core
             bool inPopulatedHumanZone,
             bool coverBrokenThisScene)
         {
-            bool effectiveBroken = coverBrokenThisScene || observer.BypassesMundaneCover;
-            CoverEvaluation cover = MundaneCoverResolver.Evaluate(
-                monster,
-                family,
-                currentSize,
-                inPopulatedHumanZone,
-                effectiveBroken);
-
-            if (!effectiveBroken && observer.CoverTierPenalty > 0)
-            {
-                int adjustedTier = Math.Clamp(cover.EffectiveTier - observer.CoverTierPenalty, 0, 3);
-                cover.EffectiveTier = adjustedTier;
-                cover.SkillBonus = adjustedTier;
-                cover.GrantsEdge = adjustedTier >= 3;
-                cover.InitialAwareness = adjustedTier switch
-                {
-                    >= 2 => HostileAwareness.Overlooked,
-                    1 => HostileAwareness.Curious,
-                    _ => HostileAwareness.Alerted
-                };
-            }
+            CoverEvaluation cover = EvaluateObserverCover(
+                monster, family, currentSize, observer, inPopulatedHumanZone, coverBrokenThisScene);
 
             bool skillEligible = family.MundaneCover.CoveredSkills
                 .Exists(s => string.Equals(s, skillUsed, StringComparison.OrdinalIgnoreCase));

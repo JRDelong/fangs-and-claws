@@ -12,6 +12,26 @@ namespace PortalMonster.Core
         Alerted         // Recognizes hostile monster; engages
     }
 
+    public enum CoverBreakTrigger
+    {
+        LeavingPopulatedHumanZone,
+        Attack,
+        EssencePower,
+        AlertTriggered
+    }
+
+    public sealed class CoverSceneState
+    {
+        public bool IsBroken { get; private set; }
+        public CoverBreakTrigger? BreakTrigger { get; private set; }
+
+        public void BreakCover(CoverBreakTrigger trigger)
+        {
+            IsBroken = true;
+            BreakTrigger ??= trigger;
+        }
+    }
+
     public class CoverEvaluation
     {
         public int EffectiveTier { get; set; }

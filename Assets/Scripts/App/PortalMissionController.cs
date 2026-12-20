@@ -28,7 +28,7 @@ namespace PortalMonster.App
             if (!string.IsNullOrEmpty(LairControllerPath))
                 _lair = GetNodeOrNull<LairController>(LairControllerPath);
 
-            foreach (MonsterFamilyDef fam in GameDataLoader.LoadFamilies("res://Data/Families"))
+            foreach (MonsterFamilyDef fam in GameDataLoader.LoadFamilies($"{GameDataLoader.DataRoot}/Families"))
                 _families[fam.FamilyId] = fam;
 
             foreach (PortalMissionDef mission in PortalMissionRunner.CreateChapter1StarterMissions())

@@ -1,6 +1,7 @@
 {
   "familyId": "lesser_wisp",
   "displayName": "Lesser Wisp",
+  "speciesConcept": "A fragile newborn celestial being carrying concentrated life Essence and the potential to protect its allies.",
   "creatureType": "Celestial",
   "startingTraitCount": 3,
   "startingFlawCount": 1,
@@ -47,5 +48,10 @@
     "Sanctuary Spirit",
     "Fallen Star",
     "Divine Herald"
-  ]
+  ],
+  "mundaneCover": {
+    "baseCoverTier": 0,
+    "coverLabel": "Glowing hovering light entity",
+    "coveredSkills": []
+  }
 }

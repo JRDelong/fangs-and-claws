@@ -1,6 +1,7 @@
 {
   "familyId": "rat_pup",
   "displayName": "Rat Pup",
+  "speciesConcept": "A quick, adaptable scavenger that survives among stronger predators through speed, numbers, and resourcefulness.",
   "creatureType": "Beast",
   "startingTraitCount": 3,
   "startingFlawCount": 1,
@@ -45,5 +46,10 @@
     "Plague Rat",
     "Vermin King"
   ],
-  "variantEvolutions": [ "Burrow Tyrant", "Corpse Rat", "Sewer Sovereign" ]
+  "variantEvolutions": [ "Burrow Tyrant", "Corpse Rat", "Sewer Sovereign" ],
+  "mundaneCover": {
+    "baseCoverTier": 3,
+    "coverLabel": "Ordinary rodent or pest",
+    "coveredSkills": [ "Prowl", "Guile", "Scouting" ]
+  }
 }

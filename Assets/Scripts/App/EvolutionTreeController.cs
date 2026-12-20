@@ -65,19 +65,20 @@ namespace PortalMonster.App
             _flaws.Clear();
             _forms.Clear();
 
-            foreach (MonsterFamilyDef fam in GameDataLoader.LoadFamilies("res://Data/Families"))
+            foreach (MonsterFamilyDef fam in GameDataLoader.LoadFamilies($"{GameDataLoader.DataRoot}/Families"))
                 _families[fam.FamilyId] = fam;
 
-            foreach (OriginDef origin in LoadJsonList<OriginDef>("res://Data/origins.json"))
+            foreach (OriginDef origin in LoadJsonList<OriginDef>($"{GameDataLoader.DataRoot}/origins.json"))
                 _origins[origin.OriginId] = origin;
 
-            foreach (TraitDef trait in LoadJsonList<TraitDef>("res://Data/traits.json"))
+            foreach (TraitDef trait in LoadJsonList<TraitDef>($"{GameDataLoader.DataRoot}/traits.json"))
                 _traits[trait.TraitId] = trait;
 
-            foreach (FlawDef flaw in LoadJsonList<FlawDef>("res://Data/flaws.json"))
+            foreach (FlawDef flaw in LoadJsonList<FlawDef>($"{GameDataLoader.DataRoot}/flaws.json"))
                 _flaws[flaw.FlawId] = flaw;
 
-            LoadEvolutionFiles("res://Data");
+            LoadEvolutionFiles(GameDataLoader.DataRoot);
+            GenerateDefaultEvolutionForms();
 
             _creationEngine = new CharacterCreationEngine(
                 _families.Values,
@@ -112,6 +113,14 @@ namespace PortalMonster.App
                 .ToList();
         }
 
+        public Dictionary<string, List<EvolutionFormDef>> GetEvolutionPathsForActiveFamily()
+        {
+            return GetFormsForActiveFamily()
+                .GroupBy(form => string.IsNullOrWhiteSpace(form.PathId) ? "custom" : form.PathId,
+                    StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(group => group.Key, group => group.ToList(), StringComparer.OrdinalIgnoreCase);
+        }
+
         public bool CheckFormEligibility(string formId, out List<string> reasons)
         {
             reasons = new List<string>();
@@ -128,6 +137,9 @@ namespace PortalMonster.App
                 reasons.Add($"Unknown evolution form '{formId}'.");
                 return false;
             }
+
+            if (_families.TryGetValue(_lair.ActiveSave.Monster.FamilyId, out MonsterFamilyDef? family))
+                RestoreCurrentFormId(_lair.ActiveSave, family);
 
             SyncStockpileIntoEvolutionMaterials(_lair.ActiveSave);
             return _evolutionEngine.CanEvolve(
@@ -230,6 +242,8 @@ namespace PortalMonster.App
                 EmitSignal(SignalName.ActionFailed, $"Unknown evolution form '{formId}'.");
                 return false;
             }
+
+            RestoreCurrentFormId(save, family);
 
             // Copy lair stockpile into EvolutionProgress.Materials before checking gates
             SyncStockpileIntoEvolutionMaterials(save);
@@ -334,6 +348,123 @@ namespace PortalMonster.App
                 fileName = dir.GetNext();
             }
             dir.ListDirEnd();
+        }
+
+        private void GenerateDefaultEvolutionForms()
+        {
+            foreach (MonsterFamilyDef family in _families.Values)
+            {
+                if (_forms.Any(form => string.Equals(form.FamilyId, family.FamilyId, StringComparison.OrdinalIgnoreCase)))
+                    continue;
+
+                List<string> defaultPath = family.DefaultEvolutionPath
+                    .Where(name => !string.IsNullOrWhiteSpace(name))
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .ToList();
+                if (defaultPath.Count == 0)
+                    defaultPath.Add(family.DisplayName);
+
+                string pathId = $"{family.FamilyId}_default";
+                string previousFormId = family.FamilyId;
+                for (int index = 1; index < defaultPath.Count; index++)
+                {
+                    int requiredStage = index * 5;
+                    string formId = CreateFormId(family.FamilyId, defaultPath[index]);
+                    _forms.Add(CreateGeneratedForm(
+                        family,
+                        defaultPath[index],
+                        formId,
+                        pathId,
+                        previousFormId,
+                        requiredStage,
+                        isVariant: false));
+                    previousFormId = formId;
+                }
+
+                if (family.VariantEvolutions.Count == 0)
+                    continue;
+
+                int variantStep = Math.Max(1, defaultPath.Count - 1);
+                int variantStage = variantStep * 5;
+                string variantParentId = defaultPath.Count > 1
+                    ? CreateFormId(family.FamilyId, defaultPath[^2])
+                    : family.FamilyId;
+                foreach (string variantName in family.VariantEvolutions
+                             .Where(name => !string.IsNullOrWhiteSpace(name))
+                             .Distinct(StringComparer.OrdinalIgnoreCase))
+                {
+                    _forms.Add(CreateGeneratedForm(
+                        family,
+                        variantName,
+                        CreateFormId(family.FamilyId, variantName),
+                        $"{family.FamilyId}_{ToIdPart(variantName)}",
+                        variantParentId,
+                        variantStage,
+                        isVariant: true));
+                }
+            }
+        }
+
+        private static EvolutionFormDef CreateGeneratedForm(
+            MonsterFamilyDef family,
+            string displayName,
+            string formId,
+            string pathId,
+            string requiredPreviousFormId,
+            int requiredStage,
+            bool isVariant)
+        {
+            return new EvolutionFormDef
+            {
+                FormId = formId,
+                DisplayName = displayName,
+                FamilyId = family.FamilyId,
+                PathId = pathId,
+                RequiredPreviousFormId = requiredPreviousFormId,
+                IsVariant = isVariant,
+                RequiredStage = requiredStage,
+                NewSize = family.Size,
+                NewChassis = family.Chassis
+            };
+        }
+
+        private static string CreateFormId(string familyId, string displayName) =>
+            $"{familyId}:{ToIdPart(displayName)}";
+
+        private static string ToIdPart(string value)
+        {
+            var chars = value.ToLowerInvariant()
+                .Where(char.IsLetterOrDigit)
+                .ToArray();
+            return new string(chars);
+        }
+
+        private void RestoreCurrentFormId(GameSaveData save, MonsterFamilyDef family)
+        {
+            if (!string.IsNullOrWhiteSpace(save.Evolution.CurrentFormId))
+                return;
+
+            EvolutionFormDef? evolvedForm = _forms.FirstOrDefault(form =>
+                string.Equals(form.FamilyId, family.FamilyId, StringComparison.OrdinalIgnoreCase) &&
+                string.Equals(form.DisplayName, save.Evolution.CurrentFormName, StringComparison.OrdinalIgnoreCase));
+            if (evolvedForm != null)
+            {
+                save.Evolution.CurrentFormId = evolvedForm.FormId;
+                save.Evolution.CurrentPathId = evolvedForm.PathId;
+            }
+            else if (string.IsNullOrWhiteSpace(save.Evolution.CurrentFormName) ||
+                     string.Equals(save.Evolution.CurrentFormName, family.DisplayName, StringComparison.OrdinalIgnoreCase) ||
+                     (family.DefaultEvolutionPath.Count > 0 && string.Equals(
+                         save.Evolution.CurrentFormName,
+                         family.DefaultEvolutionPath[0],
+                         StringComparison.OrdinalIgnoreCase)))
+            {
+                save.Evolution.CurrentFormId = family.FamilyId;
+            }
+            else
+            {
+                save.Evolution.CurrentFormId = $"unresolved:{save.Evolution.CurrentFormName}";
+            }
         }
 
         private static List<T> LoadJsonList<T>(string filePath)

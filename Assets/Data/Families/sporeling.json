@@ -1,0 +1,37 @@
+{
+  "familyId": "sporeling",
+  "displayName": "Sporeling",
+  "speciesConcept": "A young plant creature that spreads through damp ground and protects itself with clouds of spores while its roots take hold.",
+  "creatureType": "Plant",
+  "startingTraitCount": 3,
+  "startingFlawCount": 1,
+  "startingSkillCount": 5,
+  "maxStartingSkillRank": 2,
+  "chassis": "Standard",
+  "size": "Small",
+  "groundSpeedFt": 20,
+  "alternateSpeedsFt": {},
+  "attributeShifts": { "mig": 0, "agi": 0, "vit": 1, "ins": 0, "ess": 1, "dom": 0 },
+  "senses": [ "Tremorsense 20 ft", "Scent" ],
+  "startingSkills": { "Sense": 1, "Hunt": 1 },
+  "naturalAttack": {
+    "name": "Spore Puff",
+    "damageCategory": "Light",
+    "targetDefense": "Fortitude",
+    "surgeEffect": ""
+  },
+  "speciesFeatures": [ "Spore Cloud", "Rooted Resilience" ],
+  "seedModule": {
+    "name": "Spore Garden",
+    "bonuses": { "Brood": 1, "Shelter": 1 },
+    "notes": "A sheltered garden that supports fungal and plant growth."
+  },
+  "defaultEvolutionPath": [
+    "Sporeling",
+    "Bloomling",
+    "Fungal Stalker",
+    "Mycelium Lord",
+    "Worldspore"
+  ],
+  "variantEvolutions": [ "Plague Spore", "Dream Bloom", "Root Colossus" ]
+}
